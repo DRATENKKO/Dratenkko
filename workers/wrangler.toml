@@ -1,0 +1,18 @@
+name = "minimax-proxy"
+main = "src/portfolio.ts"
+compatibility_date = "2026-06-01"
+
+[vars]
+SITE_ORIGIN = "https://sebavb.dev,https://www.sebavb.dev"
+MINIMAX_MODEL = "MiniMax-M3"
+
+# Required secrets:
+# npx wrangler secret put MINIMAX_API_KEY
+# npx wrangler secret put VISITOR_SALT
+#
+# Create and bind a free KV namespace named VISITS before deploying analytics:
+# npx wrangler kv namespace create VISITS
+# Then add the generated namespace id as a VISITS binding in Cloudflare.
+
+[observability]
+enabled = true
