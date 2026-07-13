@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Send, Terminal, Mail, Phone, User, MessageSquare, CheckCircle2, AlertCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Mail, MessageCircle, MessageSquare, Phone, Send, Terminal, User } from 'lucide-react';
 import { useForm, ValidationError } from '@formspree/react';
 import { useState, useEffect, useCallback } from 'react';
 import { translations, contactInfo } from '../../data/constants';
@@ -239,6 +239,16 @@ export const Contact = ({ language }: ContactSectionProps) => {
                 </div>
               </div>
 
+              <a
+                href={contactInfo.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 sm:mt-6 inline-flex items-center gap-2 sm:gap-3 w-full px-3 sm:px-4 py-3 bg-emerald-500 text-white rounded-lg font-semibold hover:bg-emerald-400 transition-all duration-300 justify-center min-h-[48px] cursor-pointer"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                <span className="text-xs sm:text-base">{language === 'es' ? 'Cotizar por WhatsApp' : 'Quote on WhatsApp'}</span>
+              </a>
+
               {/* CV Download Button */}
               <a
                 href={language === 'en' ? `${import.meta.env.BASE_URL}Resume.pdf` : `${import.meta.env.BASE_URL}CV.pdf`}
@@ -370,6 +380,15 @@ export const Contact = ({ language }: ContactSectionProps) => {
                   </>
                 )}
               </button>
+              <a
+                href={contactInfo.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                {language === 'es' ? 'Prefiero hablar por WhatsApp' : 'I prefer WhatsApp'}
+              </a>
             </form>
           </motion.div>
         </div>

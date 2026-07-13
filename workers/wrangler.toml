@@ -1,17 +1,31 @@
 name = "minimax-proxy"
 main = "src/portfolio.ts"
-compatibility_date = "2026-06-01"
+compatibility_date = "2026-07-13"
+workers_dev = true
+routes = [
+  { pattern = "sebavb.dev/api/*", zone_name = "sebavb.dev" },
+  { pattern = "www.sebavb.dev/api/*", zone_name = "sebavb.dev" },
+  { pattern = "sebavb.dev/plantillas-realizadas/*", zone_name = "sebavb.dev" },
+  { pattern = "www.sebavb.dev/plantillas-realizadas/*", zone_name = "sebavb.dev" },
+]
 
 [vars]
-SITE_ORIGIN = "https://sebavb.dev"
+SITE_ORIGIN = "https://sebavb.dev,https://www.sebavb.dev,https://sebavb-portfolio.pages.dev"
+MINIMAX_MODEL = "MiniMax-M3"
 
 # Required secrets:
 # npx wrangler secret put MINIMAX_API_KEY
 # npx wrangler secret put VISITOR_SALT
 #
-# Create and bind a free KV namespace named VISITS before deploying analytics:
-# npx wrangler kv namespace create VISITS
-# Then add the generated namespace id as a VISITS binding in Cloudflare.
+# Existing KV namespace used by the anonymous visit counter.
+[[kv_namespaces]]
+binding = "VISITS"
+id = "4d2d9c5ad9cb463b8e4739bcf235432e"
+
+# Published Template Studio sites and each browser's private collection index.
+[[kv_namespaces]]
+binding = "SITES"
+id = "dae74e0585cb4d40afa95b77d1b53bab"
 
 [observability]
 enabled = true

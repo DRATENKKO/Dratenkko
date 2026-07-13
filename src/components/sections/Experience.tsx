@@ -89,7 +89,7 @@ export const Experience = ({ language }: ExperienceSectionProps) => {
                         <div className={`flex flex-wrap gap-3 mb-4 ${isLeft ? 'sm:justify-end' : ''}`}>
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-lg text-xs font-semibold">
                             <Calendar size={12} aria-hidden="true" />
-                            {exp.period}
+                            {exp.period[language as keyof typeof exp.period]}
                           </span>
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded-lg text-xs font-semibold">
                             <MapPin size={12} aria-hidden="true" />

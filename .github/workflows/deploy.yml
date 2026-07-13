@@ -37,6 +37,7 @@ jobs:
         run: npm run build
         env:
           VITE_CHAT_API_URL: ${{ secrets.VITE_CHAT_API_URL }}
+          VITE_PORTFOLIO_API_URL: ${{ secrets.VITE_PORTFOLIO_API_URL }}
 
       - name: Generate responsive previews
         run: |

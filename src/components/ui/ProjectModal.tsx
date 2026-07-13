@@ -27,6 +27,7 @@ export const ProjectModal = ({ project, onClose, language }: ProjectModalProps) 
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const reducedMotion = useReducedMotion();
+  const projectPeriod = project.period[language as keyof typeof project.period];
 
   // Focus trap + close on Escape + click outside
   useEffect(() => {
@@ -109,7 +110,7 @@ export const ProjectModal = ({ project, onClose, language }: ProjectModalProps) 
                 {project.title}
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">
-                {project.company} | {project.period}
+                {project.company} | {projectPeriod}
               </p>
             </div>
             <button
