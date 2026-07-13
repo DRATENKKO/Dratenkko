@@ -54,14 +54,14 @@ export interface Project {
   images: ProjectImage[];
   company: string;
   role: string;
-  period: string;
+  period: Description;
   achievements: Description;
 }
 
 export interface Experience {
   role: string;
   company: string;
-  period: string;
+  period: Description;
   description: Description;
 }
 
@@ -104,17 +104,31 @@ export const skills: Skill[] = [
 // Language Skills with Certifications
 export const languageSkills = [
   {
-    language: 'Español',
-    level: 'Nativo',
-    flag: '🇨🇱',
-    description: { es: 'Idioma materno', en: 'Native language', pt: 'Língua materna', it: 'Lingua madre' }
+    code: 'es',
+    language: { es: 'Español', en: 'Spanish', pt: 'Espanhol', it: 'Spagnolo' },
+    level: { es: 'Nativo', en: 'Native', pt: 'Nativo', it: 'Madrelingua' },
+    region: { es: 'Chile', en: 'Chile', pt: 'Chile', it: 'Cile' },
+    flagImage: 'flags/chile.png',
+    description: {
+      es: 'Comunicación nativa para documentación, entrevistas y trabajo con equipos locales.',
+      en: 'Native communication for documentation, interviews, and work with local teams.',
+      pt: 'Comunicação nativa para documentação, entrevistas e trabalho com equipes locais.',
+      it: 'Comunicazione madrelingua per documentazione, colloqui e lavoro con team locali.',
+    }
   },
   {
-    language: 'English',
-    level: 'C2 - Avanzado',
-    flag: '🇬🇧',
+    code: 'en',
+    language: { es: 'Inglés', en: 'English', pt: 'Inglês', it: 'Inglese' },
+    level: { es: 'C2 avanzado', en: 'C2 advanced', pt: 'C2 avançado', it: 'C2 avanzato' },
+    region: { es: 'Estados Unidos', en: 'United States', pt: 'Estados Unidos', it: 'Stati Uniti' },
+    flagImage: 'flags/usa.png',
     certifications: ['TOEIC Bridge', 'EF SET C2'],
-    description: { es: 'Avanzado - Certificado C2', en: 'Advanced - C2 Certified', pt: 'Avançado - Certificado C2', it: 'Avanzato - Certificato C2' }
+    description: {
+      es: 'Lectura técnica, documentación y comunicación profesional con certificación C2.',
+      en: 'Technical reading, documentation, and professional communication with C2 certification.',
+      pt: 'Leitura técnica, documentação e comunicação profissional com certificação C2.',
+      it: 'Lettura tecnica, documentazione e comunicazione professionale con certificazione C2.',
+    }
   },
 ];
 
@@ -126,13 +140,13 @@ export const certificates: Certificate[] = [
       es: 'TOEIC Bridge™',
       en: 'TOEIC Bridge™',
       pt: 'TOEIC Bridge™',
-      it: 'TOEIC Bridge™'
+      it: 'TOEIC Bridge™',
     },
     issuer: {
       es: 'ETS - Educational Testing Service',
       en: 'ETS - Educational Testing Service',
       pt: 'ETS - Educational Testing Service',
-      it: 'ETS - Educational Testing Service'
+      it: 'ETS - Educational Testing Service',
     },
     date: '2022',
     credentialUrl: 'https://www.ets.org/toeic/bridge',
@@ -145,13 +159,13 @@ export const certificates: Certificate[] = [
       es: 'EF SET English Certificate C2',
       en: 'EF SET English Certificate C2',
       pt: 'EF SET English Certificate C2',
-      it: 'EF SET English Certificate C2'
+      it: 'EF SET English Certificate C2',
     },
     issuer: {
       es: 'EF Education First',
       en: 'EF Education First',
       pt: 'EF Education First',
-      it: 'EF Education First'
+      it: 'EF Education First',
     },
     date: '2026',
     credentialUrl: 'https://www.efset.org/',
@@ -164,13 +178,13 @@ export const certificates: Certificate[] = [
       es: 'Certificados Duoc UC',
       en: 'Duoc UC Certificates',
       pt: 'Certificados Duoc UC',
-      it: 'Certificati Duoc UC'
+      it: 'Certificati Duoc UC',
     },
     issuer: {
       es: 'Duoc UC',
       en: 'Duoc UC',
       pt: 'Duoc UC',
-      it: 'Duoc UC'
+      it: 'Duoc UC',
     },
     date: '2023',
     credentialUrl: '',
@@ -183,13 +197,13 @@ export const certificates: Certificate[] = [
       es: 'Certificado de Título',
       en: 'Degree Certificate',
       pt: 'Certificado de Diploma',
-      it: 'Certificato di Laurea'
+      it: 'Certificato di Laurea',
     },
     issuer: {
       es: 'Duoc UC',
       en: 'Duoc UC',
       pt: 'Duoc UC',
-      it: 'Duoc UC'
+      it: 'Duoc UC',
     },
     date: '2023',
     credentialUrl: '',
@@ -207,25 +221,30 @@ export const projects: Project[] = [
       es: 'Plataforma de arte terapia para personas mayores',
       en: 'Art therapy platform for elderly people',
       pt: 'Plataforma de arteterapia para idosos',
-      it: 'Piattaforma di arteterapia per anziani'
+      it: 'Piattaforma di arteterapia per anziani',
     },
     fullDescription: {
       es: 'Desarrollo de plataforma web completa en Django para terapia de arte y estimulación de memoria en adultos mayores. Incluye módulos de expresión creativa, seguimiento personalizado del progreso, y herramientas de análisis para terapeutas. La plataforma mejora las funciones cognitivas mediante ejercicios artísticos interactivos.',
       en: 'Complete web platform in Django for art therapy and memory stimulation in elderly adults. Includes creative expression modules, personalized progress tracking, and analysis tools for therapists. The platform improves cognitive functions through interactive artistic exercises.',
       pt: 'Plataforma web completa em Django para terapia de arte e estimulação de memória em idosos. Inclui módulos de expressão criativa, acompanhamento personalizado do progresso e ferramentas de análise para terapeutas. A plataforma melhora as funções cognitivas através de exercícios artísticos interativos.',
-      it: 'Piattaforma web completa in Django per terapia dell\'arte e stimolazione della memoria negli anziani. Include moduli di espressione creativa, monitoraggio personalizzato dei progressi e strumenti di analisi per i terapisti. La piattaforma migliora le funzioni cognitive attraverso esercizi artistici interattivi.'
+      it: 'Piattaforma web completa in Django per terapia dell\'arte e stimolazione della memoria negli anziani. Include moduli di espressione creativa, monitoraggio personalizzato dei progressi e strumenti di analisi per i terapisti. La piattaforma migliora le funzioni cognitive attraverso esercizi artistici interattivi.',
     },
     type: 'Web Application',
     thumbnail: 'art.png',
     technologies: ['Django', 'Python', 'PythonAnywhere'],
     company: 'Permify',
     role: 'Full Stack Developer',
-    period: 'Noviembre 2022 — Enero 2023',
+    period: {
+      es: 'Noviembre 2022 — Enero 2023',
+      en: 'November 2022 — January 2023',
+      pt: 'Novembro 2022 — Janeiro 2023',
+      it: 'Novembre 2022 — Gennaio 2023',
+    },
     achievements: {
       es: '•+500 usuarios activos mensuales\n• Mejora del 35% en funciones cognitivas\n• Sistema de tracking en tiempo real',
       en: '•+500 monthly active users\n• 35% improvement in cognitive functions\n• Real-time tracking system',
       pt: '•+500 usuários mensais ativos\n• Melhoria de 35% nas funções cognitivas\n• Sistema de rastreamento em tempo real',
-      it: '•+500 utenti mensili attivi\n• Miglioramento del 35% nelle funzioni cognitive\n• Sistema di tracking in tempo reale'
+      it: '•+500 utenti mensili attivi\n• Miglioramento del 35% nelle funzioni cognitive\n• Sistema di tracking in tempo reale',
     },
     images: [
       { url: 'art.png', caption: { es: 'ArtMind Platform', en: 'ArtMind Platform', pt: 'ArtMind Platform', it: 'ArtMind Platform' } },
@@ -238,25 +257,30 @@ export const projects: Project[] = [
       es: 'Plataforma e-commerce para venta de repuestos automotrices',
       en: 'E-commerce platform for auto parts sales',
       pt: 'Plataforma e-commerce para venda de peças automotivas',
-      it: 'Piattaforma e-commerce per vendita ricambi auto'
+      it: 'Piattaforma e-commerce per vendita ricambi auto',
     },
     fullDescription: {
       es: 'Plataforma web completa para la venta de repuestos de automóviles con sistema de control de usuarios, carrito de compras, generación de boletas electrónicas, y gestión de servicios. Desarrollado con Django como backend, Python para la lógica de negocio, y JavaScript vanilla junto con CSS customizado para el frontend. Incluye panel de administración, inventario en tiempo real, y pasarela de integración para pagos.',
       en: 'Complete web platform for automobile parts sales with user control system, shopping cart, electronic receipt generation, and service management. Developed with Django as backend, Python for business logic, and vanilla JavaScript with custom CSS for frontend. Includes admin panel, real-time inventory, and payment gateway integration.',
       pt: 'Plataforma web completa para venda de peças de automóveis com sistema de controle de usuários, carrinho de compras, geração de recibos eletrônicos e gestão de serviços. Desenvolvido com Django como backend, Python para lógica de negócios e JavaScript vanilla com CSS customizado para frontend. Inclui painel administrativo, inventário em tempo real e integração de gateway de pagamento.',
-      it: 'Piattaforma web completa per la vendita di ricambi automobilistici con sistema di controllo utenti, carrello della spesa, generazione di ricevute elettroniche e gestione dei servizi. Sviluppato con Django come backend, Python per la logica di business e JavaScript vanilla con CSS personalizzato per il frontend. Include pannello di amministrazione, inventario in tempo reale e integrazione gateway di pagamento.'
+      it: 'Piattaforma web completa per la vendita di ricambi automobilistici con sistema di controllo utenti, carrello della spesa, generazione di ricevute elettroniche e gestione dei servizi. Sviluppato con Django come backend, Python per la logica di business e JavaScript vanilla con CSS personalizzato per il frontend. Include pannello di amministrazione, inventario in tempo reale e integrazione gateway di pagamento.',
     },
     type: 'E-Commerce',
     thumbnail: 'spare.png',
     technologies: ['Django', 'Python', 'JavaScript', 'CSS', 'SQLite', 'Bootstrap'],
     company: 'Sparedrive',
     role: 'Full Stack Developer',
-    period: 'Marzo 2024 — Presente',
+    period: {
+      es: 'Marzo 2024 — Presente',
+      en: 'March 2024 — Present',
+      pt: 'Março 2024 — Presente',
+      it: 'Marzo 2024 — Presente',
+    },
     achievements: {
       es: '• +1000 productos en catálogo\n• Sistema de boletas electrónicas\n• Control completo de inventario y usuarios',
       en: '• +1000 products in catalog\n• Electronic receipt system\n• Complete inventory and user control',
       pt: '• +1000 produtos no catálogo\n• Sistema de recibos eletrônicos\n• Controle completo de inventário e usuários',
-      it: '• +1000 prodotti nel catalogo\n• Sistema di ricevute elettroniche\n• Controllo completo inventario e utenti'
+      it: '• +1000 prodotti nel catalogo\n• Sistema di ricevute elettroniche\n• Controllo completo inventario e utenti',
     },
     videoUrl: 'Sparedrive.mp4',
     images: [
@@ -273,25 +297,30 @@ export const projects: Project[] = [
       es: 'Sistema de automatización de scraping avanzado',
       en: 'Advanced scraping automation system',
       pt: 'Sistema de automação de scraping avançado',
-      it: 'Sistema di automazione scraping avanzato'
+      it: 'Sistema di automazione scraping avanzato',
     },
     fullDescription: {
       es: 'Sistema completo de automatización para extracción de datos masivos. Implementa técnicas avanzadas de web scraping con manejo de CAPTCHAs, rotación de proxies, y generación de reportes automáticos. Procesa más de 10,000 registros diarios con alta precisión.',
       en: 'Complete automation system for massive data extraction. Implements advanced web scraping techniques with CAPTCHA handling, proxy rotation, and automatic report generation. Processes over 10,000 daily records with high accuracy.',
       pt: 'Sistema completo de automação para extração massiva de dados. Implementa técnicas avançadas de web scraping com manipulação de CAPTCHAs, rotação de proxies e geração automática de relatórios. Processa mais de 10.000 registros diários com alta precisão.',
-      it: 'Sistema completo di automazione per l\'estrazione massiccia di dati. Implementa tecniche avanzate di web scraping con gestione CAPTCHA, rotazione proxy e generazione automatica di report. Elabora oltre 10.000 record giornalieri con alta precisione.'
+      it: 'Sistema completo di automazione per l\'estrazione massiccia di dati. Implementa tecniche avanzate di web scraping con gestione CAPTCHA, rotazione proxy e generazione automatica di report. Elabora oltre 10.000 record giornalieri con alta precisione.',
     },
     type: 'Automation',
     thumbnail: 'scrappers.png',
     technologies: ['Python', 'Selenium', 'BeautifulSoup', 'Pandas'],
     company: 'Neosoltec',
     role: 'Developer & Web Scraper Specialist',
-    period: 'Agosto 2023 — Enero 2024',
+    period: {
+      es: 'Agosto 2023 — Enero 2024',
+      en: 'August 2023 — January 2024',
+      pt: 'Agosto 2023 — Janeiro 2024',
+      it: 'Agosto 2023 — Gennaio 2024',
+    },
     achievements: {
       es: '• Extracción de 10,000+ registros diarios\n• Tasa de éxito del 99.5%\n• Automatización completa',
       en: '• Extraction of 10,000+ daily records\n• 99.5% success rate\n• Full automation',
       pt: '• Extração de 10.000+ registros diários\n• Taxa de sucesso de 99.5%\n• Automação completa',
-      it: '• Estrazione di 10.000+ record giornalieri\n• Tasso di successo del 99.5%\n• Automazione completa'
+      it: '• Estrazione di 10.000+ record giornalieri\n• Tasso di successo del 99.5%\n• Automazione completa',
     },
     images: [
       { url: 'scrappers.png', caption: { es: 'Scrappers Dashboard', en: 'Scrappers Dashboard', pt: 'Scrappers Dashboard', it: 'Scrappers Dashboard' } },
@@ -304,25 +333,30 @@ export const projects: Project[] = [
       es: 'Aplicación móvil desarrollada con Flutter',
       en: 'Mobile application developed with Flutter',
       pt: 'Aplicativo móvel desenvolvido com Flutter',
-      it: 'Applicazione mobile sviluppata con Flutter'
+      it: 'Applicazione mobile sviluppata con Flutter',
     },
     fullDescription: {
       es: 'Aplicación móvil completa desarrollada con Flutter para gestión de tareas y productividad. Incluye sincronización en tiempo real, notificaciones push, y una interfaz intuitiva y moderna. Compatible con iOS y Android.',
       en: 'Complete mobile application developed with Flutter for task management and productivity. Includes real-time synchronization, push notifications, and a modern intuitive interface. Compatible with iOS and Android.',
       pt: 'Aplicativo móvel completo desenvolvido com Flutter para gerenciamento de tarefas e produtividade. Inclui sincronização em tempo real, notificações push e interface moderna e intuitiva. Compatível com iOS e Android.',
-      it: 'Applicazione mobile completa sviluppata con Flutter per la gestione delle attività e la produttività. Include sincronizzazione in tempo reale, notifiche push e un\'interfaccia moderna e intuitiva. Compatibile con iOS e Android.'
+      it: 'Applicazione mobile completa sviluppata con Flutter per la gestione delle attività e la produttività. Include sincronizzazione in tempo reale, notifiche push e un\'interfaccia moderna e intuitiva. Compatibile con iOS e Android.',
     },
     type: 'Mobile App',
     thumbnail: 'app2.png',
     technologies: ['Flutter', 'Dart', 'Firebase', 'REST API'],
     company: 'Freelance',
     role: 'Mobile Developer',
-    period: 'Marzo 2024 — Mayo 2024',
+    period: {
+      es: 'Marzo 2024 — Mayo 2024',
+      en: 'March 2024 — May 2024',
+      pt: 'Março 2024 — Maio 2024',
+      it: 'Marzo 2024 — Maggio 2024',
+    },
     achievements: {
       es: '• +1000 descargas\n• Interfaz moderna e intuitiva\n• Compatible iOS y Android',
       en: '• +1000 downloads\n• Modern intuitive interface\n• iOS and Android compatible',
       pt: '• +1000 downloads\n• Interface moderna e intuitiva\n• Compatível iOS e Android',
-      it: '• +1000 download\n• Interfaccia moderna e intuitiva\n• Compatibile iOS e Android'
+      it: '• +1000 download\n• Interfaccia moderna e intuitiva\n• Compatibile iOS e Android',
     },
     images: [
       { url: 'app2.png', caption: { es: 'App Mobile', en: 'App Mobile', pt: 'App Mobile', it: 'App Mobile' } },
@@ -335,25 +369,30 @@ export const projects: Project[] = [
       es: 'Aplicación para cuidado y gestión de mascotas',
       en: 'Pet care and management application',
       pt: 'Aplicativo para cuidado e gestão de pets',
-      it: 'Applicazione per la cura e gestione degli animali domestici'
+      it: 'Applicazione per la cura e gestione degli animali domestici',
     },
     fullDescription: {
       es: 'Aplicación móvil para el cuidado y gestión completa de mascotas. Incluye recordatorios de vacunas, control de alimentación, historial médico, y comunidad de dueños de mascotas. Diseño amigable y fácil de usar.',
       en: 'Mobile application for complete pet care and management. Includes vaccine reminders, feeding control, medical history, and a community of pet owners. Friendly and easy-to-use design.',
       pt: 'Aplicativo móvel para cuidado e gestão completa de pets. Inclui lembretes de vacinas, controle de alimentação, histórico médico e comunidade de donos de pets. Design amigável e fácil de usar.',
-      it: 'Applicazione mobile per la cura e la gestione completa degli animali domestici. Include promemoria vaccini, controllo alimentazione, storia medica e una comunità di proprietari di animali. Design amichevole e facile da usare.'
+      it: 'Applicazione mobile per la cura e la gestione completa degli animali domestici. Include promemoria vaccini, controllo alimentazione, storia medica e una comunità di proprietari di animali. Design amichevole e facile da usare.',
     },
     type: 'Mobile App',
     thumbnail: 'petout.png',
     technologies: ['Flutter', 'Dart', 'Firebase', 'SQLite'],
     company: 'Personal Project',
     role: 'Full Stack Developer',
-    period: 'Junio 2024 — Julio 2024',
+    period: {
+      es: 'Junio 2024 — Julio 2024',
+      en: 'June 2024 — July 2024',
+      pt: 'Junho 2024 — Julho 2024',
+      it: 'Giugno 2024 — Luglio 2024',
+    },
     achievements: {
       es: '• Gestión completa de mascotas\n• Recordatorios y alertas\n• Comunidad de usuarios',
       en: '• Complete pet management\n• Reminders and alerts\n• User community',
       pt: '• Gestão completa de pets\n• Lembretes e alertas\n• Comunidade de usuários',
-      it: '• Gestione completa degli animali\n• Promemoria e avvisi\n• Comunità di utenti'
+      it: '• Gestione completa degli animali\n• Promemoria e avvisi\n• Comunità di utenti',
     },
     images: [
       { url: 'petout.png', caption: { es: 'PetOut App', en: 'PetOut App', pt: 'PetOut App', it: 'PetOut App' } },
@@ -366,25 +405,30 @@ export const projects: Project[] = [
       es: 'App de comunicación LoRa 32 tipo WhatsApp con interfaz amigable',
       en: 'LoRa 32 WhatsApp-like communication app with friendly interface',
       pt: 'App de comunicação LoRa 32 estilo WhatsApp com interface amigável',
-      it: 'App di comunicazione LoRa 32 stile WhatsApp con interfaccia amichevole'
+      it: 'App di comunicazione LoRa 32 stile WhatsApp con interfaccia amichevole',
     },
     fullDescription: {
       es: 'Aplicación móvil revolucionaria desarrollada con Flutter que permite la comunicación en tiempo real entre dispositivos LoRa 32 sin necesidad de WiFi o datos móviles. Utiliza tecnología Meshtastic para crear una red malla descentralizada donde cada dispositivo actúa como repetidor, extendiendo el rango de comunicación significativamente. Incluye integración con Google Maps para ubicación en tiempo real, API del clima para condiciones meteorológicas, y conexión Bluetooth directa. La interfaz simplificada hace que la tecnología LoRa sea accesible para cualquier usuario, sin necesidad de configuraciones técnicas complejas. Compatible con Android e iOS.',
       en: 'Revolutionary mobile app developed with Flutter that enables real-time communication between LoRa 32 devices without WiFi or mobile data. Uses Meshtastic technology to create a decentralized mesh network where each device acts as a repeater, significantly extending communication range. Includes Google Maps integration for real-time location, weather API for meteorological conditions, and direct Bluetooth connection. The simplified interface makes LoRa technology accessible to any user, without the need for complex technical configurations. Compatible with Android and iOS.',
       pt: 'Aplicativo móvel revolucionário desenvolvido com Flutter que permite comunicação em tempo real entre dispositivos LoRa 32 sem WiFi ou dados móveis. Usa tecnologia Meshtastic para criar uma rede mesh descentralizada onde cada dispositivo atua como repetidor, estendendo significativamente o alcance da comunicação. Inclui integração com Google Maps para localização em tempo real, API de clima para condições meteorológicas e conexão Bluetooth direta. A interface simplificada torna a tecnologia LoRa acessível a qualquer usuário, sem necessidade de configurações técnicas complexas. Compatível com Android e iOS.',
-      it: 'App mobile rivoluzionaria sviluppata con Flutter che consente la comunicazione in tempo reale tra dispositivi LoRa 32 senza WiFi o dati mobili. Utilizza la tecnologia Meshtastic per creare una rete mesh decentralizzata in cui ogni dispositivo agisce come ripetitore, estendendo significativamente la portata della comunicazione. Include l\'integrazione con Google Maps per la posizione in tempo reale, API meteo per le condizioni meteorologiche e connessione Bluetooth diretta. L\'interfaccia semplificata rende la tecnologia LoRa accessibile a qualsiasi utente, senza bisogno di configurazioni tecniche complesse. Compatibile con Android e iOS.'
+      it: 'App mobile rivoluzionaria sviluppata con Flutter che consente la comunicazione in tempo reale tra dispositivi LoRa 32 senza WiFi o dati mobili. Utilizza la tecnologia Meshtastic per creare una rete mesh decentralizzata in cui ogni dispositivo agisce come ripetitore, estendendo significativamente la portata della comunicazione. Include l\'integrazione con Google Maps per la posizione in tempo reale, API meteo per le condizioni meteorologiche e connessione Bluetooth diretta. L\'interfaccia semplificata rende la tecnologia LoRa accessibile a qualsiasi utente, senza bisogno di configurazioni tecniche complesse. Compatibile con Android e iOS.',
     },
     type: 'IoT & Communication',
     thumbnail: 'prac.png',
     technologies: ['Flutter', 'Dart', 'LoRa 32', 'Meshtastic', 'Google Maps API', 'Bluetooth', 'Weather API'],
     company: 'Personal Project',
     role: 'Full Stack Developer',
-    period: 'Julio 2024 — Presente',
+    period: {
+      es: 'Julio 2024 — Presente',
+      en: 'July 2024 — Present',
+      pt: 'Julho 2024 — Presente',
+      it: 'Luglio 2024 — Presente',
+    },
     achievements: {
       es: '• Comunicación sin WiFi ni datos móviles\n• Interfaz simplificada tipo WhatsApp\n• Compatible Android e iOS\n• Rango extendido por red malla LoRa',
       en: '• Communication without WiFi or mobile data\n• WhatsApp-like simplified interface\n• Android and iOS compatible\n• Extended range via LoRa mesh network',
       pt: '• Comunicação sem WiFi ou dados móveis\n• Interface simplificada estilo WhatsApp\n• Compatível Android e iOS\n• Alcance estendido via rede mesh LoRa',
-      it: '• Comunicazione senza WiFi o dati mobili\n• Interfaccia semplificata stile WhatsApp\n• Compatibile Android e iOS\n• Portata estesa tramite rete mesh LoRa'
+      it: '• Comunicazione senza WiFi o dati mobili\n• Interfaccia semplificata stile WhatsApp\n• Compatibile Android e iOS\n• Portata estesa tramite rete mesh LoRa',
     },
     videoUrl: 'PRAC.mp4',
     images: [
@@ -400,7 +444,12 @@ export const experience: Experience[] = [
   {
     role: '.NET Developer',
     company: 'Serviphar',
-    period: 'Febrero 2026 — Actualidad',
+    period: {
+      es: 'Febrero 2026 — Actualidad',
+      en: 'February 2026 — Present',
+      pt: 'Fevereiro 2026 — Atual',
+      it: 'Febbraio 2026 — Presente',
+    },
     description: {
       es: 'Desarrollé un cotizador de recetario magistral con .NET Core 10, construyendo APIs e integraciones para procesos críticos. Implementé seguridad a nivel de endpoints y generador de guías y facturas para SII.',
       en: 'Developed a magistral formula quotation system with .NET Core 10, building APIs and integrations for critical processes. Implemented endpoint-level security and guide/invoice generator for SII.',
@@ -411,7 +460,12 @@ export const experience: Experience[] = [
   {
     role: 'C# Developer',
     company: 'I-GO',
-    period: 'Febrero 2024 — Abril 2024',
+    period: {
+      es: 'Febrero 2024 — Abril 2024',
+      en: 'February 2024 — April 2024',
+      pt: 'Fevereiro 2024 — Abril 2024',
+      it: 'Febbraio 2024 — Aprile 2024',
+    },
     description: {
       es: 'Desarrollo de aplicaciones empresariales con .NET 8 y Entity Framework. Optimización de consultas y refactorización de código legacy.',
       en: 'Enterprise application development with .NET 8 and Entity Framework. Query optimization and legacy code refactoring.',
@@ -422,7 +476,12 @@ export const experience: Experience[] = [
   {
     role: 'Developer & Web Scraper Specialist',
     company: 'Neosoltec',
-    period: 'Agosto 2023 — Enero 2024',
+    period: {
+      es: 'Agosto 2023 — Enero 2024',
+      en: 'August 2023 — January 2024',
+      pt: 'Agosto 2023 — Janeiro 2024',
+      it: 'Agosto 2023 — Gennaio 2024',
+    },
     description: {
       es: 'Desarrollo de herramientas automatizadas de extracción de datos con Python y Selenium. Análisis de datos y generación de reportes automáticos. Extracción de 10,000+ registros diarios.',
       en: 'Development of automated data extraction tools with Python and Selenium. Data analysis and automatic report generation. Extraction of 10,000+ daily records.',
@@ -433,7 +492,12 @@ export const experience: Experience[] = [
   {
     role: 'Full Stack Developer',
     company: 'Permify',
-    period: 'Noviembre 2022 — Enero 2023',
+    period: {
+      es: 'Noviembre 2022 — Enero 2023',
+      en: 'November 2022 — January 2023',
+      pt: 'Novembro 2022 — Janeiro 2023',
+      it: 'Novembre 2022 — Gennaio 2023',
+    },
     description: {
       es: 'Desarrollo de aplicaciones web completas con Django y React. Implementación de arquitecturas escalables y microservicios para plataformas de terapia y arte para adultos mayores.',
       en: 'Full-stack web application development with Django and React. Implementation of scalable architectures and microservices for art therapy platforms for elderly adults.',
@@ -459,13 +523,13 @@ export const translations = {
       es: 'Analista Programador | Full Stack Developer',
       en: 'Software Analyst | Full Stack Developer',
       pt: 'Analista de Programas | Desenvolvedor Full Stack',
-      it: 'Analista di Software | Full Stack Developer'
+      it: 'Analista di Software | Full Stack Developer',
     },
     description: {
-      es: 'Transformando ideas en proyectos digitales innovadores y funcionales con creatividad y eficiencia. Especializado en .NET, Python y Flutter.',
-      en: 'Transforming ideas into innovative and functional digital projects with creativity and efficiency. Specialized in .NET, Python, and Flutter.',
-      pt: 'Transformando ideias em projetos digitais inovadores e funcionais com criatividade e eficiência. Especializado em .NET, Python e Flutter.',
-      it: 'Trasformando idee in progetti digitali innovativi e funzionali con creatività ed efficienza. Specializzato in .NET, Python e Flutter.'
+      es: 'Desarrollo webs, automatizaciones y apps que ayudan a vender, ordenar procesos y ahorrar tiempo. Trabajo con .NET, Python, React y Flutter.',
+      en: 'I build websites, automations and apps that help sell, organize processes and save time. I work with .NET, Python, React and Flutter.',
+      pt: 'Crio sites, automações e apps que ajudam a vender, organizar processos e economizar tempo. Trabalho com .NET, Python, React e Flutter.',
+      it: 'Creo siti, automazioni e app che aiutano a vendere, organizzare processi e risparmiare tempo. Lavoro con .NET, Python, React e Flutter.',
     },
     cta1: { es: 'Ver Proyectos', en: 'View Projects', pt: 'Ver Projetos', it: 'Vedi Progetti' },
     cta2: { es: 'Contactar', en: 'Contact', pt: 'Contatar', it: 'Contatto' },
@@ -473,7 +537,7 @@ export const translations = {
       es: 'Inscrito en el Registro Nacional de Discapacidad (Ley 21.015)',
       en: 'Registered in the National Disability Registry (Law 21.015)',
       pt: 'Inscrito no Registro Nacional de Deficiência (Lei 21.015)',
-      it: 'Iscritto nel Registro Nazionale delle Disabilità (Legge 21.015)'
+      it: 'Iscritto nel Registro Nazionale delle Disabilità (Legge 21.015)',
     }
   },
   experience: {
@@ -485,7 +549,7 @@ export const translations = {
       es: 'Tecnologías y herramientas que domino profesionalmente',
       en: 'Technologies and tools I master professionally',
       pt: 'Tecnologias e ferramentas que domino profissionalmente',
-      it: 'Tecnologie e strumenti che utilizzo professionalmente'
+      it: 'Tecnologie e strumenti che utilizzo professionalmente',
     },
     languages: { es: 'Lenguajes', en: 'Languages', pt: 'Linguagens', it: 'Linguaggi' },
     frameworks: { es: 'Frameworks', en: 'Frameworks', pt: 'Frameworks', it: 'Frameworks' },
@@ -499,7 +563,7 @@ export const translations = {
       es: 'Certificaciones y logros académicos que respaldan mi experiencia',
       en: 'Certifications and academic achievements that support my experience',
       pt: 'Certificações e conquistas acadêmicas que apoiam minha experiência',
-      it: 'Certificazioni e traguardi accademici che supportano la mia esperienza'
+      it: 'Certificazioni e traguardi accademici che supportano la mia esperienza',
     },
     download: { es: 'Descargar', en: 'Download', pt: 'Baixar', it: 'Scarica' },
     viewCredential: { es: 'Ver Credencial', en: 'View Credential', pt: 'Ver Credencial', it: 'Vedi Credenziale' },
@@ -512,7 +576,7 @@ export const translations = {
       es: 'Comentarios de colegas y clientes con quienes he trabajado',
       en: 'Comments from colleagues and clients I have worked with',
       pt: 'Comentários de colegas e clientes com quem trabalhei',
-      it: 'Commenti da colleghi e clienti con cui ho lavorato'
+      it: 'Commenti da colleghi e clienti con cui ho lavorato',
     },
   },
   blog: {
@@ -521,7 +585,7 @@ export const translations = {
       es: 'Comparto conocimiento sobre desarrollo de software, arquitectura y mejores prácticas',
       en: 'I share knowledge about software development, architecture and best practices',
       pt: 'Compartilho conhecimento sobre desenvolvimento de software, arquitetura e melhores práticas',
-      it: 'Condivido conoscenza su sviluppo software, architettura e best practice'
+      it: 'Condivido conoscenza su sviluppo software, architettura e best practice',
     },
     readMore: { es: 'Leer más', en: 'Read more', pt: 'Ler mais', it: 'Leggi ancora' },
     viewAll: { es: 'Ver Todos los Artículos', en: 'View All Articles', pt: 'Ver Todos os Artigos', it: 'Vedi Tutti gli Articoli' },
@@ -532,7 +596,7 @@ export const translations = {
       es: 'Haz clic en cualquier proyecto para ver más detalles',
       en: 'Click on any project to see more details',
       pt: 'Clique em qualquer projeto para ver mais detalhes',
-      it: 'Clicca su qualsiasi progetto per vedere più dettagli'
+      it: 'Clicca su qualsiasi progetto per vedere più dettagli',
     },
     viewProject: { es: 'Ver Detalles', en: 'View Details', pt: 'Ver Detalhes', it: 'Vedi Dettagli' },
     close: { es: 'Cerrar', en: 'Close', pt: 'Fechar', it: 'Chiudi' },
@@ -543,10 +607,10 @@ export const translations = {
   contact: {
     title: { es: 'Contacto', en: 'Contact', pt: 'Contato', it: 'Contatto' },
     subtitle: {
-      es: '¿Tienes un proyecto en mente? ¡Conectemos!',
+      es: 'Cuéntame qué necesitas y te respondo con una propuesta clara, sin vueltas.',
       en: 'Have a project in mind? Let\'s connect!',
       pt: 'Tem um projeto em mente? Vamos nos conectar!',
-      it: 'Hai un progetto in mente? Connettiamoci!'
+      it: 'Hai un progetto in mente? Connettiamoci!',
     },
     name: { es: 'Nombre', en: 'Name', pt: 'Nome', it: 'Nome' },
     email: { es: 'Email', en: 'Email', pt: 'Email', it: 'Email' },
@@ -561,34 +625,34 @@ export const translations = {
     errorLimit: { es: 'Por favor espera antes de enviar otro mensaje.', en: 'Please wait before sending another message.', pt: 'Por favor, aguarde antes de enviar outra mensagem.', it: 'Si prega di attendere prima di inviare un altro messaggio.' },
     downloadCV: { es: 'Descargar CV', en: 'Download CV', pt: 'Baixar CV', it: 'Scarica CV' },
     terminalWelcome: {
-      es: '> Bienvenido a mi terminal interactivo',
-      en: '> Welcome to my interactive terminal',
-      pt: '> Bem-vindo ao meu terminal interativo',
-      it: '> Benvenuto nel mio terminale interattivo'
+      es: '> boot: idea -> producto útil',
+      en: '> boot: idea -> useful product',
+      pt: '> boot: ideia -> produto útil',
+      it: '> boot: idea -> prodotto utile',
     },
     terminalStatus: {
-      es: '> Estado: Disponible para nuevos proyectos',
-      en: '> Status: Available for new projects',
-      pt: '> Status: Disponível para novos projetos',
-      it: '> Stato: Disponibile per nuovi progetti'
+      es: '> Estado: Disponible para construir contigo',
+      en: '> Status: Available to build with you',
+      pt: '> Status: Disponível para construir com você',
+      it: '> Stato: Disponibile a costruire con te',
     },
     terminalLocation: {
-      es: '> Ubicación: Chile 🇨🇱',
-      en: '> Location: Chile 🇨🇱',
-      pt: '> Localização: Chile 🇨🇱',
-      it: '> Posizione: Cile 🇨🇱'
+      es: '> Ubicación: Santiago, CL',
+      en: '> Location: Santiago, CL',
+      pt: '> Localização: Santiago, CL',
+      it: '> Posizione: Santiago, CL',
     },
     terminalPrompt: {
-      es: '> Envíame un mensaje para comenzar...',
-      en: '> Send me a message to get started...',
-      pt: '> Envie-me uma mensagem para começar...',
-      it: '> Inviami un messaggio per iniziare...'
+      es: '> Si tienes un problema raro, lo ordenamos y lo convertimos en sistema.',
+      en: '> If you have a messy problem, we can shape it into a system.',
+      pt: '> Se você tem um problema confuso, podemos transformar em sistema.',
+      it: '> Se hai un problema complesso, possiamo trasformarlo in sistema.',
     },
     terminalTitle: {
-      es: 'sebastian@portfolio:~',
-      en: 'sebastian@portfolio:~',
-      pt: 'sebastian@portfolio:~',
-      it: 'sebastian@portfolio:~'
+      es: 'sebastian@santiago:~',
+      en: 'sebastian@santiago:~',
+      pt: 'sebastian@santiago:~',
+      it: 'sebastian@santiago:~',
     }
   },
   footer: {
@@ -603,7 +667,9 @@ export const translations = {
 // Contact Information
 export const contactInfo = {
   linkedin: 'https://www.linkedin.com/in/svb404/',
-  email: 'sebavarber.proton.me',
+  email: 'sebavarber@proton.me',
   phone: '+569 36396900',
+  whatsapp: '56936396900',
+  whatsappUrl: 'https://wa.me/56936396900?text=Hola%20Sebastian%2C%20vi%20tu%20portafolio%20y%20quiero%20cotizar%20una%20web%2C%20app%20o%20automatizaci%C3%B3n.',
   location: 'Santiago, Chile'
 };

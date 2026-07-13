@@ -81,11 +81,11 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
   const featuredIds = ['artmind', 'sparedrive', 'prac'];
 
   return (
-    <section id="proyectos" className="py-16 sm:py-20 bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-deep-ocean relative overflow-hidden">
+    <section id="proyectos" className="py-16 sm:py-20 bg-gradient-to-b from-white to-stone-50 dark:from-gray-900 dark:to-deep-ocean relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-1/4 left-0 w-64 h-64 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob" />
-        <div className="absolute bottom-1/4 right-0 w-64 h-64 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000" />
+        <div className="absolute top-1/4 left-0 w-64 h-64 bg-sky-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob" />
+        <div className="absolute bottom-1/4 right-0 w-64 h-64 bg-emerald-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000" />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
@@ -102,13 +102,12 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/40 dark:to-purple-900/40 rounded-full mb-4"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-stone-100 dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-full mb-4"
           >
-            <span className="text-sm font-bold text-blue-700 dark:text-blue-300" aria-hidden="true">✨</span>
-            <span className="text-sm font-bold text-blue-700 dark:text-blue-300">{t.projects.title[language as keyof typeof t.projects.title]}</span>
+            <span className="text-sm font-bold text-sky-700 dark:text-sky-300">{t.projects.title[language as keyof typeof t.projects.title]}</span>
           </motion.div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4 sm:mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-stone-950 dark:text-white mb-4 sm:mb-6">
             {t.projects.title[language as keyof typeof t.projects.title]}
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto font-medium px-4">
@@ -119,7 +118,7 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="w-24 sm:w-32 h-1 sm:h-1.5 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full mt-4 sm:mt-6 shadow-lg"
+            className="w-24 sm:w-32 h-1 sm:h-1.5 bg-stone-900 dark:bg-white mx-auto mt-4 sm:mt-6 shadow-lg"
           />
         </motion.div>
 
@@ -127,6 +126,7 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-7xl mx-auto">
           {projects.map((project, index) => {
             const isFeatured = featuredIds.includes(project.id);
+            const projectPeriod = project.period[language as keyof typeof project.period];
             return (
               <motion.div
                 key={project.id}
@@ -139,10 +139,10 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
                 <TiltCard onClick={() => onSelectProject(project)}>
                   <div className="bg-white dark:bg-deep-ocean rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl hover:shadow-3xl transition-all duration-500 border-2 border-gray-200 dark:border-gray-700 relative h-full">
                     {/* Glow effect on hover */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-purple-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl sm:rounded-3xl" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-sky-500/10 via-emerald-500/10 to-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl sm:rounded-3xl" />
 
                     {/* Thumbnail */}
-                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-blue-500 to-purple-600">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-sky-700 to-emerald-700">
                       {project.videoUrl ? (
                         <video
                           src={getVideoUrl(project.videoUrl)}
@@ -208,7 +208,7 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
                         {project.technologies.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="px-2 sm:px-3 py-1 sm:py-1.5 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/40 dark:to-purple-900/40 text-blue-800 dark:text-blue-200 rounded-lg sm:rounded-xl text-xs font-bold border border-blue-200 dark:border-blue-700"
+                            className="px-2 sm:px-3 py-1 sm:py-1.5 bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-200 rounded-lg sm:rounded-xl text-xs font-bold border border-sky-200 dark:border-sky-800"
                           >
                             {tech}
                           </span>
@@ -223,7 +223,7 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
                       {/* Meta Info */}
                       <div className="flex items-center justify-between text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 mt-3 sm:mt-4">
                         <span className="font-medium">{project.company}</span>
-                        <span>{project.period.split('—')[0]}</span>
+                        <span>{projectPeriod.split('—')[0]}</span>
                       </div>
                     </div>
 

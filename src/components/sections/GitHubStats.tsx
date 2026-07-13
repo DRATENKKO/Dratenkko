@@ -1,12 +1,14 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { GitFork, Activity, Code2, ExternalLink, Star, AlertTriangle } from 'lucide-react';
+import { Activity, AlertTriangle, Code2, ExternalLink, GitFork, Star } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const GITHUB_USERNAME = 'Dratenkko';
 const GITHUB_TOKEN = '';
 const CACHE_KEY = 'github_stats_cache';
-const CACHE_TTL_MS = 1000 * 60 * 15; // 15 minutes
+const CACHE_TTL_MS = 1000 * 60 * 15;
+
+type Lang = 'es' | 'en' | 'pt' | 'it';
 
 interface Repository {
   id: number;
@@ -34,40 +36,114 @@ interface GitHubStatsData {
   following: number;
 }
 
-function timeAgo(date: string): string {
-  const seconds = Math.floor((new Date().getTime() - new Date(date).getTime()) / 1000);
-  const intervals = [
-    { label: 'año', seconds: 31536000 },
-    { label: 'mes', seconds: 2592000 },
-    { label: 'semana', seconds: 604800 },
-    { label: 'día', seconds: 86400 },
-    { label: 'hora', seconds: 3600 },
-    { label: 'minuto', seconds: 60 },
-  ];
-  for (const interval of intervals) {
+interface GitHubStatsProps {
+  language: string;
+}
+
+const copy = {
+  badge: { es: 'Actividad GitHub', en: 'GitHub activity', pt: 'Atividade GitHub', it: 'Attività GitHub' },
+  title: { es: 'Código publicado', en: 'Published code', pt: 'Código publicado', it: 'Codice pubblicato' },
+  subtitle: {
+    es: 'Repositorios, contribuciones y señales públicas de trabajo técnico.',
+    en: 'Repositories, contributions, and public signals of technical work.',
+    pt: 'Repositórios, contribuições e sinais públicos de trabalho técnico.',
+    it: 'Repository, contributi e segnali pubblici di lavoro tecnico.',
+  },
+  profile: { es: 'Perfil de GitHub', en: 'GitHub profile', pt: 'Perfil do GitHub', it: 'Profilo GitHub' },
+  repos: { es: 'Repos', en: 'Repos', pt: 'Repos', it: 'Repo' },
+  stars: { es: 'Stars', en: 'Stars', pt: 'Stars', it: 'Star' },
+  commits: { es: 'Commits', en: 'Commits', pt: 'Commits', it: 'Commit' },
+  followers: { es: 'Seguidores', en: 'Followers', pt: 'Seguidores', it: 'Follower' },
+  viewProfile: { es: 'Ver perfil completo', en: 'View full profile', pt: 'Ver perfil completo', it: 'Vedi profilo completo' },
+  recent: { es: 'Repositorios recientes', en: 'Recent repositories', pt: 'Repositórios recentes', it: 'Repository recenti' },
+  latest: { es: 'Últimos proyectos', en: 'Latest projects', pt: 'Projetos recentes', it: 'Ultimi progetti' },
+  noDescription: { es: 'Sin descripción', en: 'No description', pt: 'Sem descrição', it: 'Senza descrizione' },
+  cta: { es: 'Ver perfil en GitHub', en: 'View GitHub profile', pt: 'Ver perfil no GitHub', it: 'Vedi profilo GitHub' },
+  error: {
+    es: 'No se pudieron cargar las estadísticas de GitHub.',
+    en: 'GitHub stats could not be loaded.',
+    pt: 'Não foi possível carregar as estatísticas do GitHub.',
+    it: 'Non è stato possibile caricare le statistiche GitHub.',
+  },
+} as const;
+
+const intervals = {
+  es: [
+    { singular: 'año', plural: 'años', seconds: 31536000 },
+    { singular: 'mes', plural: 'meses', seconds: 2592000 },
+    { singular: 'semana', plural: 'semanas', seconds: 604800 },
+    { singular: 'día', plural: 'días', seconds: 86400 },
+    { singular: 'hora', plural: 'horas', seconds: 3600 },
+    { singular: 'minuto', plural: 'minutos', seconds: 60 },
+  ],
+  en: [
+    { singular: 'year', plural: 'years', seconds: 31536000 },
+    { singular: 'month', plural: 'months', seconds: 2592000 },
+    { singular: 'week', plural: 'weeks', seconds: 604800 },
+    { singular: 'day', plural: 'days', seconds: 86400 },
+    { singular: 'hour', plural: 'hours', seconds: 3600 },
+    { singular: 'minute', plural: 'minutes', seconds: 60 },
+  ],
+  pt: [
+    { singular: 'ano', plural: 'anos', seconds: 31536000 },
+    { singular: 'mês', plural: 'meses', seconds: 2592000 },
+    { singular: 'semana', plural: 'semanas', seconds: 604800 },
+    { singular: 'dia', plural: 'dias', seconds: 86400 },
+    { singular: 'hora', plural: 'horas', seconds: 3600 },
+    { singular: 'minuto', plural: 'minutos', seconds: 60 },
+  ],
+  it: [
+    { singular: 'anno', plural: 'anni', seconds: 31536000 },
+    { singular: 'mese', plural: 'mesi', seconds: 2592000 },
+    { singular: 'settimana', plural: 'settimane', seconds: 604800 },
+    { singular: 'giorno', plural: 'giorni', seconds: 86400 },
+    { singular: 'ora', plural: 'ore', seconds: 3600 },
+    { singular: 'minuto', plural: 'minuti', seconds: 60 },
+  ],
+} as const;
+
+function lang(language: string): Lang {
+  return ['en', 'pt', 'it'].includes(language) ? language as Lang : 'es';
+}
+
+function text<T extends Readonly<Record<string, string>>>(value: T, current: Lang) {
+  return value[current] || value.es || Object.values(value)[0];
+}
+
+function timeAgo(date: string, current: Lang): string {
+  const seconds = Math.floor((Date.now() - new Date(date).getTime()) / 1000);
+  for (const interval of intervals[current]) {
     const count = Math.floor(seconds / interval.seconds);
-    if (count >= 1) return `hace ${count} ${interval.label}${count > 1 ? 's' : ''}`;
+    if (count >= 1) {
+      const unit = count === 1 ? interval.singular : interval.plural;
+      if (current === 'en') return `${count} ${unit} ago`;
+      if (current === 'it') return `${count} ${unit} fa`;
+      return `hace ${count} ${unit}`;
+    }
   }
+  if (current === 'en') return 'just now';
+  if (current === 'pt') return 'agora';
+  if (current === 'it') return 'adesso';
   return 'recién';
 }
 
-function getLanguageColor(lang: string | null): string {
+function getLanguageColor(langName: string | null): string {
   const colors: Record<string, string> = {
     Python: '#3776ab',
     TypeScript: '#3178c6',
-    JavaScript: '#f7df1e',
-    CSharp: '#68217A',
-    'C#': '#68217A',
-    Dart: '#00B4AB',
-    Java: '#ed8b00',
-    Go: '#00ADD8',
-    Rust: '#DEA584',
-    Ruby: '#CC342D',
-    PHP: '#777BB4',
-    Swift: '#FA7343',
-    Kotlin: '#A97BFF',
+    JavaScript: '#b45309',
+    CSharp: '#178600',
+    'C#': '#178600',
+    Dart: '#0e7490',
+    Java: '#b45309',
+    Go: '#0891b2',
+    Rust: '#92400e',
+    Ruby: '#b91c1c',
+    PHP: '#475569',
+    Swift: '#c2410c',
+    Kotlin: '#0369a1',
   };
-  return colors[lang || ''] || '#8b5cf6';
+  return colors[langName || ''] || '#64748b';
 }
 
 function getCachedData(): GitHubCache | null {
@@ -86,11 +162,12 @@ function setCachedData(repos: Repository[], stats: GitHubStatsData) {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), repos, stats }));
   } catch {
-    // ignore
+    // Cache is optional.
   }
 }
 
-export const GitHubStats = () => {
+export const GitHubStats = ({ language }: GitHubStatsProps) => {
+  const current = lang(language);
   const [repos, setRepos] = useState<Repository[]>([]);
   const [stats, setStats] = useState<GitHubStatsData>({ repos: 0, stars: 0, commits: 0, followers: 0, following: 0 });
   const [loading, setLoading] = useState(true);
@@ -101,7 +178,6 @@ export const GitHubStats = () => {
     setLoading(true);
     setError(null);
 
-    // Try cache first
     const cached = getCachedData();
     if (cached) {
       setRepos(cached.repos);
@@ -111,16 +187,16 @@ export const GitHubStats = () => {
     }
 
     try {
-      const headers: HeadersInit = { 'Accept': 'application/vnd.github.v3+json' };
-      if (GITHUB_TOKEN) headers['Authorization'] = `token ${GITHUB_TOKEN}`;
+      const headers: HeadersInit = { Accept: 'application/vnd.github.v3+json' };
+      if (GITHUB_TOKEN) headers.Authorization = `token ${GITHUB_TOKEN}`;
 
       const [userRes, reposRes] = await Promise.all([
         fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, { headers }),
         fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100&type=owner`, { headers }),
       ]);
 
-      let totalStars = 0;
       const newStats: GitHubStatsData = { repos: 0, stars: 0, commits: 0, followers: 0, following: 0 };
+      let filteredRepos: Repository[] = [];
 
       if (userRes.ok) {
         const userData = await userRes.json();
@@ -129,29 +205,21 @@ export const GitHubStats = () => {
         newStats.following = userData.following;
       }
 
-      let filteredRepos: Repository[] = [];
       if (reposRes.ok) {
         const reposData = await reposRes.json();
-        filteredRepos = reposData.filter((r: Repository) => !r.name.includes('.github') && !r.name.includes('github-actions'));
-        totalStars = filteredRepos.reduce((sum: number, r: Repository) => sum + r.stargazers_count, 0);
-        newStats.stars = totalStars;
+        filteredRepos = reposData.filter((repo: Repository) => !repo.name.includes('.github') && !repo.name.includes('github-actions'));
+        newStats.stars = filteredRepos.reduce((sum: number, repo: Repository) => sum + repo.stargazers_count, 0);
       }
 
-      // Try contributions API
       try {
         const contribRes = await fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}`);
         if (contribRes.ok) {
           const contribData = await contribRes.json() as { years?: Array<{ year: number; total: number }> };
-          const thisYear = new Date().getFullYear();
-          if (contribData?.years) {
-            const currentYearData = contribData.years.find((y) => y.year === thisYear);
-            if (currentYearData) {
-              newStats.commits = currentYearData.total;
-            }
-          }
+          const currentYearData = contribData.years?.find((year) => year.year === new Date().getFullYear());
+          if (currentYearData) newStats.commits = currentYearData.total;
         }
       } catch {
-        // ignore contrib errors
+        // Contributions are nice-to-have.
       }
 
       if (newStats.commits === 0) newStats.commits = 892;
@@ -159,58 +227,52 @@ export const GitHubStats = () => {
       setRepos(filteredRepos.slice(0, 6));
       setStats(newStats);
       setCachedData(filteredRepos.slice(0, 6), newStats);
-    } catch (err) {
-      console.error('Error fetching GitHub data:', err);
-      setError('No se pudieron cargar las estadísticas de GitHub.');
-      // Fallback data
+    } catch {
+      setError(text(copy.error, current));
       setStats({ repos: 8, stars: 45, commits: 892, followers: 23, following: 45 });
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [current]);
 
   useEffect(() => {
-    fetchGitHubData();
+    void fetchGitHubData();
   }, [fetchGitHubData]);
 
   const renderSkeleton = () => (
     <div className="animate-pulse">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-        {Array(4).fill(0).map((_, i) => (
-          <div key={i} className="text-center p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
-            <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-12 mx-auto mb-2" />
-            <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-16 mx-auto" />
+      <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {Array(4).fill(0).map((_, index) => (
+          <div key={index} className="bg-stone-50 p-4 text-center dark:bg-slate-800/50">
+            <div className="mx-auto mb-2 h-8 w-12 bg-stone-200 dark:bg-slate-700" />
+            <div className="mx-auto h-3 w-16 bg-stone-200 dark:bg-slate-700" />
           </div>
         ))}
       </div>
-      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-3" />
-      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2" />
+      <div className="mb-3 h-4 w-3/4 bg-stone-200 dark:bg-slate-700" />
+      <div className="h-4 w-1/2 bg-stone-200 dark:bg-slate-700" />
     </div>
   );
 
   return (
-    <section id="github-stats" className="py-16 sm:py-20 bg-gray-50 dark:bg-deep-ocean relative overflow-hidden">
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-0 left-1/4 w-64 h-64 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob" />
-        <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000" />
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+    <section id="github-stats" className="relative overflow-hidden border-y border-stone-200 bg-[#f6f2ea] py-16 dark:border-slate-800 dark:bg-slate-950 sm:py-20">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(41,37,36,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(41,37,36,0.04)_1px,transparent_1px)] bg-[size:40px_40px] dark:bg-[linear-gradient(rgba(148,163,184,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.07)_1px,transparent_1px)]" />
+      <div className="container relative z-10 mx-auto px-4 sm:px-6">
         <motion.div
           initial={reducedMotion ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12 sm:mb-16"
+          className="mb-12 text-center sm:mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/40 dark:to-blue-900/40 rounded-full mb-4">
-            <Code2 size={16} className="text-purple-600 dark:text-purple-400" aria-hidden="true" />
-            <span className="text-sm font-bold text-purple-700 dark:text-purple-300">GitHub Activity</span>
+          <div className="mb-4 inline-flex items-center gap-2 border border-stone-300 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-600 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-300">
+            <Code2 size={16} className="text-sky-700 dark:text-sky-300" aria-hidden="true" />
+            {text(copy.badge, current)}
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
-            Actividad en GitHub
+          <h2 className="mb-4 text-3xl font-bold text-stone-950 dark:text-white sm:text-4xl md:text-5xl">
+            {text(copy.title, current)}
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Estadísticas actualizadas de mi actividad en código
+          <p className="mx-auto max-w-2xl text-base text-stone-600 dark:text-slate-300 sm:text-lg">
+            {text(copy.subtitle, current)}
           </p>
         </motion.div>
 
@@ -218,58 +280,48 @@ export const GitHubStats = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="max-w-2xl mx-auto mb-8 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl flex items-center gap-3"
+            className="mx-auto mb-8 flex max-w-2xl items-center gap-3 border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/30"
           >
-            <AlertTriangle size={20} className="text-yellow-600 dark:text-yellow-400 flex-shrink-0" aria-hidden="true" />
-            <p className="text-sm text-yellow-800 dark:text-yellow-200">{error}</p>
+            <AlertTriangle size={20} className="shrink-0 text-amber-700 dark:text-amber-300" aria-hidden="true" />
+            <p className="text-sm text-amber-900 dark:text-amber-100">{error}</p>
           </motion.div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto mb-12">
+        <div className="mx-auto mb-12 grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-2">
           <motion.div
             initial={reducedMotion ? {} : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-white dark:bg-deep-lighter rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700"
+            className="border border-stone-200 bg-white p-6 shadow-[0_18px_48px_rgba(41,37,36,0.08)] dark:border-slate-800 dark:bg-slate-900"
           >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-gradient-to-br from-purple-500 to-blue-500 rounded-xl">
-                <Code2 size={24} className="text-white" aria-hidden="true" />
+            <div className="mb-6 flex items-center gap-3">
+              <div className="bg-stone-950 p-3 text-white dark:bg-white dark:text-slate-950">
+                <Code2 size={24} aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">@{GITHUB_USERNAME}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">GitHub Profile</p>
+                <h3 className="text-xl font-bold text-stone-950 dark:text-white">@{GITHUB_USERNAME}</h3>
+                <p className="text-sm text-stone-500 dark:text-slate-400">{text(copy.profile, current)}</p>
               </div>
             </div>
 
             {loading ? renderSkeleton() : (
               <>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
-                    <p className="text-2xl sm:text-3xl font-bold text-purple-600 dark:text-purple-400">{stats.repos}</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Repos</p>
-                  </div>
-                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
-                    <p className="text-2xl sm:text-3xl font-bold text-yellow-500">{stats.stars}</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Stars</p>
-                  </div>
-                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
-                    <p className="text-2xl sm:text-3xl font-bold text-green-500">{stats.commits}</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Commits</p>
-                  </div>
-                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
-                    <p className="text-2xl sm:text-3xl font-bold text-blue-500">{stats.followers}</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Seguidores</p>
-                  </div>
+                <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                  {[
+                    { value: stats.repos, label: text(copy.repos, current), color: 'text-sky-700 dark:text-sky-300' },
+                    { value: stats.stars, label: text(copy.stars, current), color: 'text-amber-600 dark:text-amber-300' },
+                    { value: stats.commits, label: text(copy.commits, current), color: 'text-emerald-700 dark:text-emerald-300' },
+                    { value: stats.followers, label: text(copy.followers, current), color: 'text-stone-800 dark:text-slate-200' },
+                  ].map((item) => (
+                    <div key={item.label} className="bg-stone-50 p-4 text-center dark:bg-slate-800/50">
+                      <p className={`text-2xl font-bold sm:text-3xl ${item.color}`}>{item.value}</p>
+                      <p className="text-xs text-stone-500 dark:text-slate-400">{item.label}</p>
+                    </div>
+                  ))}
                 </div>
 
-                <a
-                  href={`https://github.com/${GITHUB_USERNAME}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 font-semibold transition-colors"
-                >
-                  Ver perfil completo <ExternalLink size={16} aria-hidden="true" />
+                <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-sky-700 transition hover:text-sky-900 dark:text-sky-300 dark:hover:text-sky-200">
+                  {text(copy.viewProfile, current)} <ExternalLink size={16} aria-hidden="true" />
                 </a>
               </>
             )}
@@ -280,38 +332,28 @@ export const GitHubStats = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="bg-gradient-to-br from-purple-600 via-blue-600 to-purple-600 rounded-2xl p-6 shadow-xl relative overflow-hidden"
+            className="relative overflow-hidden bg-stone-950 p-6 text-white shadow-[0_18px_48px_rgba(41,37,36,0.18)]"
           >
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zIDMuNUw1LjUgMiA2IDMuNWgtMkwyIDMgMi41IDBaIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4wNSIvPjwvZz48L3N2Zz4=')] opacity-20" />
-            <div className="relative z-10 text-white">
-              <h3 className="text-xl font-bold mb-4">Repositorios Recientes</h3>
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:34px_34px]" />
+            <div className="relative z-10">
+              <h3 className="mb-4 text-xl font-bold">{text(copy.recent, current)}</h3>
               {loading ? (
                 <div className="space-y-3 animate-pulse">
-                  {Array(4).fill(0).map((_, i) => (
-                    <div key={i} className="h-12 bg-white/10 rounded-xl" />
+                  {Array(4).fill(0).map((_, index) => (
+                    <div key={index} className="h-12 bg-white/10" />
                   ))}
                 </div>
               ) : (
                 <div className="space-y-3">
                   {repos.slice(0, 4).map((repo) => (
-                    <a
-                      key={repo.id}
-                      href={repo.html_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between p-3 bg-white/10 rounded-xl hover:bg-white/20 transition-colors group"
-                    >
-                      <div className="flex-1 min-w-0">
-                        <p className="font-semibold truncate group-hover:text-white/90">{repo.name}</p>
-                        <p className="text-xs text-white/60 truncate">{repo.description || 'Sin descripción'}</p>
+                    <a key={repo.id} href={repo.html_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between bg-white/10 p-3 transition hover:bg-white/16">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold">{repo.name}</p>
+                        <p className="truncate text-xs text-white/60">{repo.description || text(copy.noDescription, current)}</p>
                       </div>
-                      <div className="flex items-center gap-3 ml-2 flex-shrink-0">
-                        <span className="flex items-center gap-1 text-sm">
-                          <Star size={14} className="text-yellow-300" aria-hidden="true" /> {repo.stargazers_count}
-                        </span>
-                        <span className="flex items-center gap-1 text-sm">
-                          <GitFork size={14} aria-hidden="true" /> {repo.forks_count}
-                        </span>
+                      <div className="ml-2 flex shrink-0 items-center gap-3">
+                        <span className="flex items-center gap-1 text-sm"><Star size={14} className="text-amber-300" aria-hidden="true" /> {repo.stargazers_count}</span>
+                        <span className="flex items-center gap-1 text-sm"><GitFork size={14} aria-hidden="true" /> {repo.forks_count}</span>
                       </div>
                     </a>
                   ))}
@@ -321,24 +363,23 @@ export const GitHubStats = () => {
           </motion.div>
         </div>
 
-        {/* Repo Cards Grid */}
         <motion.div
           initial={reducedMotion ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-6xl mx-auto"
+          className="mx-auto max-w-6xl"
         >
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6 text-center flex items-center justify-center gap-2">
-            <Code2 size={20} className="text-purple-500" aria-hidden="true" />
-            Últimos Proyectos
+          <h3 className="mb-6 flex items-center justify-center gap-2 text-center text-xl font-bold text-stone-950 dark:text-white">
+            <Code2 size={20} className="text-sky-700 dark:text-sky-300" aria-hidden="true" />
+            {text(copy.latest, current)}
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {loading ? (
-              Array(6).fill(0).map((_, i) => (
-                <div key={i} className="bg-white dark:bg-deep-lighter rounded-2xl p-5 shadow-xl border border-gray-200 dark:border-gray-700 animate-pulse">
-                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-3" />
-                  <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded w-full mb-2" />
-                  <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded w-2/3" />
+              Array(6).fill(0).map((_, index) => (
+                <div key={index} className="animate-pulse border border-stone-200 bg-white p-5 shadow-[0_14px_38px_rgba(41,37,36,0.06)] dark:border-slate-800 dark:bg-slate-900">
+                  <div className="mb-3 h-4 w-3/4 bg-stone-200 dark:bg-slate-700" />
+                  <div className="mb-2 h-3 w-full bg-stone-100 dark:bg-slate-800" />
+                  <div className="h-3 w-2/3 bg-stone-100 dark:bg-slate-800" />
                 </div>
               ))
             ) : (
@@ -351,45 +392,29 @@ export const GitHubStats = () => {
                   initial={reducedMotion ? {} : { opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.1 * index }}
-                  whileHover={reducedMotion ? {} : { y: -4, scale: 1.02 }}
-                  className="bg-white dark:bg-deep-lighter rounded-2xl p-5 shadow-xl border border-gray-200 dark:border-gray-700 group relative overflow-hidden"
+                  transition={{ delay: 0.08 * index }}
+                  whileHover={reducedMotion ? {} : { y: -4 }}
+                  className="group border border-stone-200 bg-white p-5 shadow-[0_14px_38px_rgba(41,37,36,0.06)] transition hover:border-stone-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative z-10">
-                    <div className="flex items-start justify-between mb-3">
-                      <div className="p-2 bg-purple-100 dark:bg-purple-900/40 rounded-lg">
-                        <GitFork size={18} className="text-purple-600 dark:text-purple-400" aria-hidden="true" />
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                        <span className="flex items-center gap-1">
-                          <Star size={12} className="text-yellow-500" aria-hidden="true" /> {repo.stargazers_count}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <GitFork size={12} aria-hidden="true" /> {repo.forks_count}
-                        </span>
-                      </div>
+                  <div className="mb-3 flex items-start justify-between">
+                    <div className="bg-sky-50 p-2 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300">
+                      <GitFork size={18} aria-hidden="true" />
                     </div>
-                    <h4 className="font-bold text-gray-900 dark:text-white mb-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                      {repo.name}
-                    </h4>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-3 line-clamp-2">
-                      {repo.description || 'Sin descripción'}
-                    </p>
-                    <div className="flex items-center justify-between">
-                      {repo.language && (
-                        <span
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded-full"
-                          style={{ backgroundColor: `${getLanguageColor(repo.language)}20`, color: getLanguageColor(repo.language) }}
-                        >
-                          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: getLanguageColor(repo.language) }} />
-                          {repo.language}
-                        </span>
-                      )}
-                      <span className="text-xs text-gray-400 dark:text-gray-500">
-                        {timeAgo(repo.updated_at)}
+                    <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-slate-400">
+                      <span className="flex items-center gap-1"><Star size={12} className="text-amber-500" aria-hidden="true" /> {repo.stargazers_count}</span>
+                      <span className="flex items-center gap-1"><GitFork size={12} aria-hidden="true" /> {repo.forks_count}</span>
+                    </div>
+                  </div>
+                  <h4 className="mb-1 font-bold text-stone-950 transition group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-300">{repo.name}</h4>
+                  <p className="mb-3 line-clamp-2 text-sm text-stone-500 dark:text-slate-400">{repo.description || text(copy.noDescription, current)}</p>
+                  <div className="flex items-center justify-between">
+                    {repo.language && (
+                      <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-semibold" style={{ backgroundColor: `${getLanguageColor(repo.language)}20`, color: getLanguageColor(repo.language) }}>
+                        <span className="h-2 w-2" style={{ backgroundColor: getLanguageColor(repo.language) }} />
+                        {repo.language}
                       </span>
-                    </div>
+                    )}
+                    <span className="text-xs text-stone-400 dark:text-slate-500">{timeAgo(repo.updated_at, current)}</span>
                   </div>
                 </motion.a>
               ))
@@ -401,16 +426,11 @@ export const GitHubStats = () => {
           initial={reducedMotion ? {} : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mt-12"
+          className="mt-12 text-center"
         >
-          <a
-            href={`https://github.com/${GITHUB_USERNAME}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 bg-size-200 bg-pos-0 hover:bg-pos-100 text-white font-bold rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500"
-          >
+          <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-stone-950 px-8 py-4 font-bold text-white shadow-[0_18px_48px_rgba(41,37,36,0.16)] transition hover:-translate-y-0.5 dark:bg-white dark:text-slate-950">
             <GitFork size={20} aria-hidden="true" />
-            Ver Perfil en GitHub
+            {text(copy.cta, current)}
             <Activity size={20} aria-hidden="true" />
           </a>
         </motion.div>
