@@ -1,5 +1,5 @@
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, MapPin, ShieldCheck, TerminalSquare } from 'lucide-react';
-import { translations } from '../../data/constants';
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, MapPin, MessageCircle, ShieldCheck, TerminalSquare } from 'lucide-react';
+import { contactInfo, translations } from '../../data/constants';
 
 interface Props { language: string }
 type Lang = 'es' | 'en' | 'pt' | 'it';
@@ -14,13 +14,14 @@ const copy = {
     it: 'Sviluppatore Full Stack · Cile',
   },
   statement: {
-    es: 'Construyo productos web, automatizaciones y sistemas claros, rápidos y fáciles de mantener.',
-    en: 'I build clear, fast, maintainable web products, automations, and systems.',
-    pt: 'Construo produtos web, automações e sistemas claros, rápidos e fáceis de manter.',
-    it: 'Costruisco prodotti web, automazioni e sistemi chiari, veloci e facili da mantenere.',
+    es: 'Ayudo a pymes y equipos a pasar de una idea desordenada a una web, app o automatización que se pueda usar y vender.',
+    en: 'I help small businesses and teams turn messy ideas into usable, sellable websites, apps and automations.',
+    pt: 'Ajudo negócios e equipes a transformar ideias confusas em sites, apps e automações úteis e vendáveis.',
+    it: 'Aiuto aziende e team a trasformare idee confuse in siti, app e automazioni utili e vendibili.',
   },
   projects: { es: 'Ver proyectos', en: 'View projects', pt: 'Ver projetos', it: 'Vedi progetti' },
   talk: { es: 'Conversemos', en: "Let's talk", pt: 'Vamos conversar', it: 'Parliamone' },
+  whatsapp: { es: 'Hablemos por WhatsApp', en: 'Talk on WhatsApp', pt: 'Falar no WhatsApp', it: 'Parliamo su WhatsApp' },
   available: {
     es: 'Disponible para nuevas oportunidades',
     en: 'Available for new opportunities',
@@ -28,7 +29,7 @@ const copy = {
     it: 'Disponibile per nuove opportunità',
   },
   quote: {
-    es: 'Productos útiles, interfaces claras y código preparado para durar.',
+    es: 'Webs que venden, sistemas que ordenan y código que no queda botado.',
     en: 'Useful products, clear interfaces, and code prepared to last.',
     pt: 'Produtos úteis, interfaces claras e código preparado para durar.',
     it: 'Prodotti utili, interfacce chiare e codice pronto a durare.',
@@ -52,7 +53,7 @@ const copy = {
     it: 'Mentalità di prodotto',
   },
   productText: {
-    es: 'Automatización, backend y frontends limpios para equipos que necesitan avanzar.',
+    es: 'Webs comerciales, automatización, backend y frontends limpios para avanzar sin enredarse.',
     en: 'Automation, backend, and clean frontends for teams that need momentum.',
     pt: 'Automação, backend e frontends limpos para equipes que precisam avançar.',
     it: 'Automazione, backend e frontend puliti per team che devono avanzare.',
@@ -97,7 +98,23 @@ export const HeroEditorial = ({ language }: Props) => {
             ))}
           </div>
 
+          <div className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
+            {[
+              ['+10', current === 'es' ? 'demos comerciales' : 'commercial demos'],
+              ['4', current === 'es' ? 'idiomas en el sitio' : 'site languages'],
+              ['24h', current === 'es' ? 'respuesta orientada a cierre' : 'sales-minded reply'],
+            ].map(([value, label]) => (
+              <div key={label} className="border border-stone-200 bg-white/70 px-4 py-3 shadow-sm dark:border-slate-700 dark:bg-slate-900/70">
+                <p className="text-xl font-black text-stone-950 dark:text-white">{value}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500 dark:text-slate-400">{label}</p>
+              </div>
+            ))}
+          </div>
+
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href={contactInfo.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_18px_42px_rgba(5,150,105,0.24)] transition hover:-translate-y-0.5 hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500">
+              <MessageCircle size={17} />{copy.whatsapp[current]}
+            </a>
             <a href="#proyectos" className="inline-flex min-h-12 items-center justify-center gap-2 bg-stone-950 px-6 py-3 text-sm font-semibold text-white shadow-[0_18px_42px_rgba(41,37,36,0.18)] transition hover:-translate-y-0.5 dark:bg-white dark:text-slate-950">
               {copy.projects[current]}<ArrowDownRight size={17} />
             </a>

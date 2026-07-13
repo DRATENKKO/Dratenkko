@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import type { MouseEvent as ReactMouseEvent } from 'react';
-import { Menu, X, Moon, Sun, Globe } from 'lucide-react';
-import { languageOptions, translations } from '../../data/constants';
+import { Globe, Menu, MessageCircle, Moon, Sun, X } from 'lucide-react';
+import { contactInfo, languageOptions, translations } from '../../data/constants';
 import { useSectionObserver } from '../../hooks/useSectionObserver';
 
 interface NavbarProps {
@@ -14,9 +14,10 @@ interface NavbarProps {
   setIsMenuOpen: (open: boolean) => void;
   setIsLanguageMenuOpen: (open: boolean) => void;
   onLogoPress?: () => void;
+  showWebCreator?: boolean;
 }
 
-const sectionIds = ['inicio', 'experiencia', 'habilidades', 'proyectos', 'credenciales', 'contacto'];
+const publicSectionIds = ['inicio', 'experiencia', 'habilidades', 'proyectos', 'plantillas', 'credenciales', 'contacto'];
 
 const navCopy = {
   skip: { es: 'Saltar al contenido principal', en: 'Skip to main content', pt: 'Ir para o conteúdo principal', it: 'Vai al contenuto principale' },
@@ -24,6 +25,7 @@ const navCopy = {
   light: { es: 'Cambiar a modo claro', en: 'Switch to light mode', pt: 'Mudar para modo claro', it: 'Passa alla modalità chiara' },
   dark: { es: 'Cambiar a modo oscuro', en: 'Switch to dark mode', pt: 'Mudar para modo escuro', it: 'Passa alla modalità scura' },
   menu: { es: 'Menú', en: 'Menu', pt: 'Menu', it: 'Menu' },
+  whatsapp: { es: 'WhatsApp', en: 'WhatsApp', pt: 'WhatsApp', it: 'WhatsApp' },
 } as const;
 
 function label<T extends Readonly<Record<string, string>>>(value: T, language: string) {
@@ -40,8 +42,12 @@ export const Navbar = ({
   setIsMenuOpen,
   setIsLanguageMenuOpen,
   onLogoPress,
+  showWebCreator = false,
 }: NavbarProps) => {
   const t = translations;
+  const sectionIds = showWebCreator
+    ? ['inicio', 'experiencia', 'habilidades', 'proyectos', 'plantillas', 'crear-web', 'credenciales', 'contacto']
+    : publicSectionIds;
   const activeSection = useSectionObserver(sectionIds);
 
   const handleNavClick = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
@@ -91,6 +97,8 @@ export const Navbar = ({
     { href: '#experiencia', label: t.nav.experience },
     { href: '#habilidades', label: t.nav.skills },
     { href: '#proyectos', label: t.nav.projects },
+    { href: '#plantillas', label: { es: 'Plantillas', en: 'Templates', pt: 'Templates', it: 'Template' } },
+    ...(showWebCreator ? [{ href: '#crear-web', label: { es: 'Crea tu web', en: 'Create web', pt: 'Criar site', it: 'Crea sito' } }] : []),
     { href: '#credenciales', label: t.nav.certificates },
     { href: '#contacto', label: t.nav.contact },
   ];
@@ -162,6 +170,16 @@ export const Navbar = ({
 
             {/* Controls - Right side */}
             <div className="flex items-center gap-2">
+              <a
+                href={contactInfo.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hidden lg:inline-flex min-h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+                aria-label={language === 'es' ? 'Hablemos por WhatsApp' : 'Talk on WhatsApp'}
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                {label(navCopy.whatsapp, language)}
+              </a>
               {/* Dark Mode Toggle */}
               <motion.button
                 onClick={toggleDarkMode}
@@ -279,6 +297,22 @@ export const Navbar = ({
                 transition={{ duration: 0.2 }}
                 className="xl:hidden py-3 mt-2 border-t border-gray-200 dark:border-gray-700"
               >
+                <motion.a
+                  href={contactInfo.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.02 }}
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    setIsLanguageMenuOpen(false);
+                  }}
+                  className="mb-2 flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white shadow-sm transition hover:bg-emerald-500"
+                >
+                  <MessageCircle size={18} aria-hidden="true" />
+                  {language === 'es' ? 'Hablemos por WhatsApp' : 'Talk on WhatsApp'}
+                </motion.a>
                 {navItems.map((item, i) => {
                   const sectionId = item.href.replace('#', '');
                   const isActive = activeSection === sectionId;

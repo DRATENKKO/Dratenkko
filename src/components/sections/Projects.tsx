@@ -126,6 +126,7 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-7xl mx-auto">
           {projects.map((project, index) => {
             const isFeatured = featuredIds.includes(project.id);
+            const projectPeriod = project.period[language as keyof typeof project.period];
             return (
               <motion.div
                 key={project.id}
@@ -141,7 +142,7 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
                     <div className="absolute inset-0 bg-gradient-to-br from-sky-500/10 via-emerald-500/10 to-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl sm:rounded-3xl" />
 
                     {/* Thumbnail */}
-                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-sky-700 to-emerald-700">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-sky-700 to-emerald-700">
                       {project.videoUrl ? (
                         <video
                           src={getVideoUrl(project.videoUrl)}
@@ -222,7 +223,7 @@ export const Projects = ({ language, onSelectProject }: ProjectsSectionProps) =>
                       {/* Meta Info */}
                       <div className="flex items-center justify-between text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 mt-3 sm:mt-4">
                         <span className="font-medium">{project.company}</span>
-                        <span>{project.period.split('—')[0]}</span>
+                        <span>{projectPeriod.split('—')[0]}</span>
                       </div>
                     </div>
 

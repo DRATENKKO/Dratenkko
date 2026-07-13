@@ -57,6 +57,7 @@ const copy = {
 } as const;
 
 const names: Record<string, Record<Lang, string>> = {
+  UN: { es: 'No detectado', en: 'Unknown', pt: 'Não detectado', it: 'Non rilevato' },
   CL: { es: 'Chile', en: 'Chile', pt: 'Chile', it: 'Cile' },
   AR: { es: 'Argentina', en: 'Argentina', pt: 'Argentina', it: 'Argentina' },
   BR: { es: 'Brasil', en: 'Brazil', pt: 'Brasil', it: 'Brasile' },
@@ -83,6 +84,22 @@ function flag(code: string) {
   return String.fromCodePoint(127397 + code.charCodeAt(0), 127397 + code.charCodeAt(1));
 }
 
+function normalizeStats(value: unknown): Stats | null {
+  if (!value || typeof value !== 'object') return null;
+  const raw = value as { total?: unknown; countries?: unknown };
+  if (typeof raw.total !== 'number' || !Array.isArray(raw.countries)) return null;
+
+  const countries = raw.countries.flatMap((item) => {
+    const country = item as { code?: unknown; count?: unknown };
+    if (typeof country.code !== 'string' || typeof country.count !== 'number') return [];
+    const code = country.code.toUpperCase();
+    const count = Math.max(0, Math.round(country.count));
+    return count > 0 ? [{ code, count }] : [];
+  });
+
+  return { total: Math.max(0, Math.round(raw.total)), countries };
+}
+
 export const VisitorReach = ({ language }: Props) => {
   const current = lang(language);
   const [stats, setStats] = useState<Stats | null>(null);
@@ -94,7 +111,11 @@ export const VisitorReach = ({ language }: Props) => {
       try {
         await fetch(`${apiBase}/api/analytics/hit`, { method: 'POST', signal: controller.signal });
         const response = await fetch(`${apiBase}/api/analytics/month`, { signal: controller.signal });
-        if (response.ok) setStats(await response.json() as Stats);
+        const contentType = response.headers.get('content-type') || '';
+        if (response.ok && contentType.includes('application/json')) {
+          const nextStats = normalizeStats(await response.json());
+          if (nextStats) setStats(nextStats);
+        }
       } catch {
         // Metrics never block the portfolio.
       } finally {
