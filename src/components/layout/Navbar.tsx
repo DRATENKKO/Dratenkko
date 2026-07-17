@@ -14,10 +14,9 @@ interface NavbarProps {
   setIsMenuOpen: (open: boolean) => void;
   setIsLanguageMenuOpen: (open: boolean) => void;
   onLogoPress?: () => void;
-  showWebCreator?: boolean;
 }
 
-const publicSectionIds = ['inicio', 'experiencia', 'habilidades', 'proyectos', 'plantillas', 'credenciales', 'contacto'];
+const publicSectionIds = ['inicio', 'experiencia', 'habilidades', 'proyectos', 'credenciales', 'contacto'];
 
 const navCopy = {
   skip: { es: 'Saltar al contenido principal', en: 'Skip to main content', pt: 'Ir para o conteúdo principal', it: 'Vai al contenuto principale' },
@@ -42,13 +41,9 @@ export const Navbar = ({
   setIsMenuOpen,
   setIsLanguageMenuOpen,
   onLogoPress,
-  showWebCreator = false,
 }: NavbarProps) => {
   const t = translations;
-  const sectionIds = showWebCreator
-    ? ['inicio', 'experiencia', 'habilidades', 'proyectos', 'plantillas', 'crear-web', 'credenciales', 'contacto']
-    : publicSectionIds;
-  const activeSection = useSectionObserver(sectionIds);
+  const activeSection = useSectionObserver(publicSectionIds);
 
   const handleNavClick = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -97,8 +92,6 @@ export const Navbar = ({
     { href: '#experiencia', label: t.nav.experience },
     { href: '#habilidades', label: t.nav.skills },
     { href: '#proyectos', label: t.nav.projects },
-    { href: '#plantillas', label: { es: 'Plantillas', en: 'Templates', pt: 'Templates', it: 'Template' } },
-    ...(showWebCreator ? [{ href: '#crear-web', label: { es: 'Crea tu web', en: 'Create web', pt: 'Criar site', it: 'Crea sito' } }] : []),
     { href: '#credenciales', label: t.nav.certificates },
     { href: '#contacto', label: t.nav.contact },
   ];

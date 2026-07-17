@@ -1,0 +1,17 @@
+---
+import { localeMeta, locales, type Locale } from '../i18n/config';
+const { locale } = Astro.props as { locale: Locale };
+const labels: Record<Locale, string> = { es: 'Cambiar idioma', en: 'Change language', pt: 'Mudar idioma', it: 'Cambia lingua', ar: 'تغيير اللغة', zh: '切换语言', fr: 'Changer de langue', de: 'Sprache ändern' };
+---
+<div class="language-picker" data-language-picker>
+  <button type="button" aria-label={labels[locale]} aria-haspopup="listbox" aria-expanded="false" data-language-toggle>
+    <span aria-hidden="true" class="globe">◎</span>
+    <img src={`/flags/${localeMeta[locale].flag}.svg`} alt="" width="24" height="18" />
+    <span class="language-name">{localeMeta[locale].name}</span>
+    <span aria-hidden="true" class="chevron">⌄</span>
+  </button>
+  <div class="language-list" role="listbox" hidden data-language-list>
+    {Object.keys(locales).map((code) => <a role="option" aria-selected={code === locale ? 'true' : 'false'} href={`/${code}/`} data-locale={code}><img src={`/flags/${localeMeta[code as Locale].flag}.svg`} alt="" width="24" height="18" /><span>{localeMeta[code as Locale].name}</span>{code === locale && <span aria-hidden="true">✓</span>}</a>)}
+  </div>
+</div>
+<script src="/language-selector.js" defer></script>

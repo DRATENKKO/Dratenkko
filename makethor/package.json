@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "^6.0.2",
+    "@tailwindcss/vite": "^4.3.2",
+    "astro": "^7.0.8",
+    "flag-icons": "^7.5.0",
+    "tailwindcss": "^4.3.2"
+  }
+}

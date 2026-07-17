@@ -45,9 +45,6 @@ export interface GenerateWebsiteInput {
   templateName?: string;
   templateDescription?: string;
   templateSections?: string[];
-  plan?: string;
-  estimate?: string;
-  addOns?: string[];
   apiKey?: string;
   language?: string;
 }
@@ -56,6 +53,8 @@ export interface GeneratedWebsite {
   html: string;
   source: 'minimax' | 'local';
   note: string;
+  quality: 'ok' | 'warning' | 'fallback';
+  templateApplied: boolean;
 }
 
 export interface ColorSuggestion {
@@ -522,6 +521,9 @@ const generatedCopy: Record<SupportedLanguage, {
   noApi: string;
   localBackup: string;
   success: string;
+  warning: string;
+  templateMismatch: string;
+  localFailure: string;
   invalidHtml: string;
   emptyText: string;
   fallbackPrefix: string;
@@ -536,7 +538,10 @@ const generatedCopy: Record<SupportedLanguage, {
     footerSuffix: 'Lista para copiar, editar y publicar.',
     noApi: 'No se ingresó API key de MiniMax. Generé una versión local editable.',
     localBackup: 'Dejé una versión local editable como respaldo.',
-    success: 'Generado con MiniMax desde el Worker conectado.',
+    success: 'Generado correctamente con MiniMax y con la plantilla seleccionada.',
+    warning: 'MiniMax respondió, pero su contenido necesitó ajustes automáticos. Revisa la vista previa antes de publicar.',
+    templateMismatch: 'MiniMax generó contenido, pero no pude confirmar que respetara la plantilla seleccionada. Revisa la vista previa.',
+    localFailure: 'MiniMax falló o no respondió correctamente. Se usó una versión local editable que sí conserva la plantilla elegida.',
     invalidHtml: 'La IA no devolvió un documento HTML válido.',
     emptyText: 'MiniMax no devolvió texto utilizable.',
     fallbackPrefix: 'No pude completar la llamada a MiniMax',
@@ -551,7 +556,10 @@ const generatedCopy: Record<SupportedLanguage, {
     footerSuffix: 'Ready to copy, edit and publish.',
     noApi: 'No MiniMax API key was entered. I generated an editable local version.',
     localBackup: 'I kept an editable local version as a backup.',
-    success: 'Generated with MiniMax through the connected Worker.',
+    success: 'Generated correctly with MiniMax using the selected template.',
+    warning: 'MiniMax responded, but its content needed automatic adjustments. Check the preview before publishing.',
+    templateMismatch: 'MiniMax generated content, but I could not confirm that it followed the selected template. Check the preview.',
+    localFailure: 'MiniMax failed or did not respond correctly. An editable local version that keeps the selected template was used.',
     invalidHtml: 'The AI did not return a valid HTML document.',
     emptyText: 'MiniMax did not return usable text.',
     fallbackPrefix: 'I could not complete the MiniMax request',
@@ -566,7 +574,10 @@ const generatedCopy: Record<SupportedLanguage, {
     footerSuffix: 'Pronta para copiar, editar e publicar.',
     noApi: 'Nenhuma API key da MiniMax foi informada. Gerei uma versão local editável.',
     localBackup: 'Deixei uma versão local editável como respaldo.',
-    success: 'Gerado com MiniMax pelo Worker conectado.',
+    success: 'Gerado corretamente com a MiniMax e com o template selecionado.',
+    warning: 'A MiniMax respondeu, mas o conteúdo precisou de ajustes automáticos. Revise a prévia antes de publicar.',
+    templateMismatch: 'A MiniMax gerou conteúdo, mas não foi possível confirmar o uso do template selecionado. Revise a prévia.',
+    localFailure: 'A MiniMax falhou ou não respondeu corretamente. Foi usada uma versão local editável que mantém o template escolhido.',
     invalidHtml: 'A IA não devolveu um documento HTML válido.',
     emptyText: 'MiniMax não devolveu texto utilizável.',
     fallbackPrefix: 'Não consegui completar a chamada à MiniMax',
@@ -581,7 +592,10 @@ const generatedCopy: Record<SupportedLanguage, {
     footerSuffix: 'Pronta da copiare, modificare e pubblicare.',
     noApi: 'Non è stata inserita una API key MiniMax. Ho generato una versione locale modificabile.',
     localBackup: 'Ho lasciato una versione locale modificabile come backup.',
-    success: 'Generato con MiniMax tramite il Worker collegato.',
+    success: 'Generato correttamente con MiniMax usando il template selezionato.',
+    warning: 'MiniMax ha risposto, ma il contenuto ha richiesto correzioni automatiche. Controlla l’anteprima prima di pubblicare.',
+    templateMismatch: 'MiniMax ha generato contenuto, ma non ho potuto confermare il rispetto del template selezionato. Controlla l’anteprima.',
+    localFailure: 'MiniMax non ha risposto correttamente. È stata usata una versione locale modificabile che conserva il template scelto.',
     invalidHtml: 'L’IA non ha restituito un documento HTML valido.',
     emptyText: 'MiniMax non ha restituito testo utilizzabile.',
     fallbackPrefix: 'Non sono riuscito a completare la chiamata a MiniMax',
@@ -623,7 +637,7 @@ export function buildLocalWebsite(input: GenerateWebsiteInput): string {
     @media(max-width:820px){nav{display:none}.hero{grid-template-columns:1fr;padding:42px 0}.visual{min-height:300px}.grid{grid-template-columns:1fr}.actions{flex-direction:column}.btn{text-align:center}}
   </style>
 </head>
-<body>
+<body data-template-id="${template.id}">
   <header class="wrap"><div class="brand"><div class="logo">${logoImage}</div>${name}</div><nav><a href="#servicios">${labels.services}</a><a href="#contacto">${labels.contact}</a></nav></header>
   <main class="wrap"><section class="hero"><div><span class="pill">${template.emoji} ${escapeHtml(templateLabels.name)}</span><h1>${escapeHtml(copy.headline)}</h1><p class="lead">${escapeHtml(copy.sub)} ${details}</p><div class="actions"><a class="btn primary" href="#contacto">${escapeHtml(copy.cta)}</a><a class="btn secondary" href="#servicios">${labels.viewServices}</a></div></div><div class="visual"><div class="visual-card"><strong>${logo}</strong><h2>${name}</h2><p>${details}</p></div></div></section><section id="servicios" class="grid">${copy.items.map((item, index) => `<article class="card"><span>${['✨', '📌', '💬'][index]}</span><h3>${escapeHtml(item)}</h3><p>${labels.cardText}</p></article>`).join('')}</section></main>
   <footer id="contacto"><div class="wrap">${name}. ${labels.footerSuffix}</div></footer>
@@ -658,6 +672,7 @@ Language for all visible copy: ${languageName[language]}.
 Business: ${input.businessName}
 Brand/logo text: ${input.logoText}
 Page type: ${templateName}
+Template id: ${input.templateId}. The body element must include data-template-id="${input.templateId}".
 Colors: primary ${input.primaryColor}, soft background/accent ${input.secondaryColor}, text/dark accent ${input.accentColor}
 Color guidance: ${colorReason}
 Business details: ${input.businessDetails}
@@ -675,16 +690,15 @@ export async function generateWebsiteWithMiniMax(input: GenerateWebsiteInput): P
     const response = await fetch(generateSiteApiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(35_000),
       body: JSON.stringify({
         businessName: input.businessName,
         logoText: input.logoText,
         logoDataUrl: input.logoDataUrl || '',
+        templateId: input.templateId,
         templateName: input.templateName || templateLabels.name,
         templateDescription: input.templateDescription || templateLabels.description,
         templateSections: input.templateSections || templateLabels.sections,
-        plan: input.plan || '',
-        estimate: input.estimate || '',
-        addOns: input.addOns || [],
         palette: {
           primary: input.primaryColor,
           secondary: input.secondaryColor,
@@ -696,11 +710,14 @@ export async function generateWebsiteWithMiniMax(input: GenerateWebsiteInput): P
     });
 
     if (!response.ok) throw new Error(`Generator responded ${response.status}`);
-    const data = await response.json() as { html?: unknown; source?: unknown };
+    const data = await response.json() as { html?: unknown; source?: unknown; quality?: unknown; templateApplied?: unknown };
     if (typeof data.html !== 'string' || !data.html.includes('<html')) throw new Error(labels.emptyText);
+    const html = extractHtml(data.html, current);
     const source = data.source === 'minimax' ? 'minimax' : 'local';
-    const note = source === 'minimax' ? labels.success : labels.localBackup;
-    return { html: extractHtml(data.html, current), source, note };
+    const templateApplied = (html.includes(`data-template-id="${input.templateId}"`) || html.includes(`data-template-id='${input.templateId}'`)) && data.templateApplied !== false;
+    const quality = source === 'local' ? 'fallback' : data.quality === 'warning' ? 'warning' : 'ok';
+    const note = !templateApplied ? labels.templateMismatch : source === 'local' ? labels.localFailure : quality === 'warning' ? labels.warning : labels.success;
+    return { html, source, note, quality, templateApplied };
   } catch (error) {
     const apiKey = (input.apiKey || '').trim();
     if (apiKey) {
@@ -725,13 +742,15 @@ export async function generateWebsiteWithMiniMax(input: GenerateWebsiteInput): P
         const data = await response.json();
         const raw = data?.reply || data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || data?.output_text;
         if (!raw || typeof raw !== 'string') throw new Error(labels.emptyText);
-        return { html: extractHtml(raw, current), source: 'minimax', note: labels.success };
+        const html = extractHtml(raw, current);
+        const templateApplied = html.includes(`data-template-id="${input.templateId}"`) || html.includes(`data-template-id='${input.templateId}'`);
+        return { html, source: 'minimax', note: templateApplied ? labels.success : labels.templateMismatch, quality: templateApplied ? 'ok' : 'warning', templateApplied };
       } catch {
-        return { html: localHtml, source: 'local', note: labels.localBackup };
+        return { html: localHtml, source: 'local', note: labels.localFailure, quality: 'fallback', templateApplied: true };
       }
     }
 
     const reason = error instanceof Error ? error.message : 'unknown error';
-    return { html: localHtml, source: 'local', note: `${labels.fallbackPrefix} (${reason}). ${labels.localBackup}` };
+    return { html: localHtml, source: 'local', note: `${labels.localFailure} ${labels.fallbackPrefix}: ${reason}.`, quality: 'fallback', templateApplied: true };
   }
 }

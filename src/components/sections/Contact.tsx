@@ -247,7 +247,7 @@ export const Contact = ({ language }: ContactSectionProps) => {
                 className="mt-4 sm:mt-6 inline-flex items-center gap-2 sm:gap-3 w-full px-3 sm:px-4 py-3 bg-emerald-500 text-white rounded-lg font-semibold hover:bg-emerald-400 transition-all duration-300 justify-center min-h-[48px] cursor-pointer"
               >
                 <MessageCircle size={18} aria-hidden="true" />
-                <span className="text-xs sm:text-base">{language === 'es' ? 'Cotizar por WhatsApp' : 'Quote on WhatsApp'}</span>
+                <span className="text-xs sm:text-base">{language === 'es' ? 'Escríbeme por WhatsApp' : 'Message me on WhatsApp'}</span>
               </a>
 
               {/* CV Download Button */}

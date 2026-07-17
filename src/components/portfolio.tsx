@@ -9,17 +9,13 @@ import { VisitorReach } from './sections/VisitorReach';
 import { Experience } from './sections/Experience';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
-import { Templates } from './sections/Templates';
 import { GitHubStats } from './sections/GitHubStats';
 import { Credentials } from './sections/Credentials';
 import { Contact } from './sections/Contact';
 import '../pro.css';
 
-const CreateYourWeb = lazy(() => import('./sections/CreateYourWeb').then((module) => ({ default: module.CreateYourWeb })));
 const InteractiveTerminal = lazy(() => import('./ui/InteractiveTerminal').then((module) => ({ default: module.InteractiveTerminal })));
 const ProjectModal = lazy(() => import('./ui/ProjectModal').then((module) => ({ default: module.ProjectModal })));
-
-const LazyBlockFallback = () => <div className="mx-auto my-8 h-24 max-w-5xl animate-pulse rounded-3xl bg-stone-100 dark:bg-slate-900" aria-hidden="true" />;
 
 const Portfolio = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -30,7 +26,6 @@ const Portfolio = () => {
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [, setLogoPresses] = useState(0);
   const [showVisitorReach, setShowVisitorReach] = useState(false);
-  const [showWebCreator, setShowWebCreator] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('darkMode');
@@ -41,7 +36,6 @@ const Portfolio = () => {
     const savedLanguage = localStorage.getItem('language');
     if (savedLanguage) setLanguage(savedLanguage);
     setShowVisitorReach(sessionStorage.getItem('visitorReachUnlocked') === 'true');
-    setShowWebCreator(sessionStorage.getItem('webCreatorUnlocked') === 'true');
   }, []);
 
   const toggleDarkMode = () => {
@@ -64,13 +58,7 @@ const Portfolio = () => {
         setShowVisitorReach(true);
         sessionStorage.setItem('visitorReachUnlocked', 'true');
       }
-      if (next >= 15) {
-        setShowWebCreator(true);
-        sessionStorage.setItem('webCreatorUnlocked', 'true');
-        window.setTimeout(() => document.getElementById('crear-web')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
-        return 0;
-      }
-      return next;
+      return next >= 15 ? 0 : next;
     });
   };
 
@@ -78,19 +66,13 @@ const Portfolio = () => {
 
   return (
     <div className="portfolio-pro min-h-screen">
-      <Navbar isDarkMode={isDarkMode} language={language} isMenuOpen={isMenuOpen} isLanguageMenuOpen={isLanguageMenuOpen} toggleDarkMode={toggleDarkMode} toggleLanguage={toggleLanguage} setIsMenuOpen={setIsMenuOpen} setIsLanguageMenuOpen={setIsLanguageMenuOpen} onLogoPress={unlockEasterEggs} showWebCreator={showWebCreator} />
+      <Navbar isDarkMode={isDarkMode} language={language} isMenuOpen={isMenuOpen} isLanguageMenuOpen={isLanguageMenuOpen} toggleDarkMode={toggleDarkMode} toggleLanguage={toggleLanguage} setIsMenuOpen={setIsMenuOpen} setIsLanguageMenuOpen={setIsLanguageMenuOpen} onLogoPress={unlockEasterEggs} />
       <main id="main-content">
         <HeroEditorial language={language} />
         {showVisitorReach && <VisitorReach language={language} />}
         <Experience language={language} />
         <Skills language={language} />
         <Projects language={language} onSelectProject={setSelectedProject} />
-        <Templates language={language} />
-        {showWebCreator && (
-          <Suspense fallback={<LazyBlockFallback />}>
-            <CreateYourWeb language={language} />
-          </Suspense>
-        )}
         <GitHubStats language={language} />
         <Credentials language={language} />
         <Contact language={language} />

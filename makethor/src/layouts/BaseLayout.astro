@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+import { localeMeta, rtlLocales, type Locale } from '../i18n/config';
+const { locale, title, description } = Astro.props as { locale: Locale; title: string; description: string };
+const meta = localeMeta[locale];
+const origin = 'https://makethor.pages.dev';
+---
+<!doctype html>
+<html lang={meta.lang} dir={rtlLocales.includes(locale) ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#25D366" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${origin}/${locale}/`} />
+    <meta name="twitter:card" content="summary" />
+    {Object.keys(localeMeta).map((code) => <link rel="alternate" hreflang={localeMeta[code as Locale].lang} href={`${origin}/${code}/`} />)}
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Makethor', areaServed: 'Chile', url: origin, telephone: '+56936396900' })} />
+  </head>
+  <body><slot /></body>
+</html>

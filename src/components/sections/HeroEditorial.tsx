@@ -15,7 +15,7 @@ const copy = {
   },
   statement: {
     es: 'Ayudo a pymes y equipos a pasar de una idea desordenada a una web, app o automatización que se pueda usar y vender.',
-    en: 'I help small businesses and teams turn messy ideas into usable, sellable websites, apps and automations.',
+    en: 'I build clear digital products: websites, applications and automations that turn complex ideas into useful experiences.',
     pt: 'Ajudo negócios e equipes a transformar ideias confusas em sites, apps e automações úteis e vendáveis.',
     it: 'Aiuto aziende e team a trasformare idee confuse in siti, app e automazioni utili e vendibili.',
   },
@@ -29,7 +29,7 @@ const copy = {
     it: 'Disponibile per nuove opportunità',
   },
   quote: {
-    es: 'Webs que venden, sistemas que ordenan y código que no queda botado.',
+    es: 'Productos digitales claros, sistemas que ordenan y código que se mantiene.',
     en: 'Useful products, clear interfaces, and code prepared to last.',
     pt: 'Produtos úteis, interfaces claras e código preparado para durar.',
     it: 'Prodotti utili, interfacce chiare e codice pronto a durare.',
@@ -53,8 +53,8 @@ const copy = {
     it: 'Mentalità di prodotto',
   },
   productText: {
-    es: 'Webs comerciales, automatización, backend y frontends limpios para avanzar sin enredarse.',
-    en: 'Automation, backend, and clean frontends for teams that need momentum.',
+    es: 'Automatización, backend y frontends limpios, con foco en producto y experiencias que se entienden.',
+    en: 'Automation, backend, and clean frontends with a product focus and easy-to-understand experiences.',
     pt: 'Automação, backend e frontends limpos para equipes que precisam avançar.',
     it: 'Automazione, backend e frontend puliti per team che devono avanzare.',
   },
@@ -100,9 +100,9 @@ export const HeroEditorial = ({ language }: Props) => {
 
           <div className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
             {[
-              ['+10', current === 'es' ? 'demos comerciales' : 'commercial demos'],
+              ['+10', current === 'es' ? 'proyectos publicados' : 'published projects'],
               ['4', current === 'es' ? 'idiomas en el sitio' : 'site languages'],
-              ['24h', current === 'es' ? 'respuesta orientada a cierre' : 'sales-minded reply'],
+                ['24h', current === 'es' ? 'respuesta habitual' : 'typical response time'],
             ].map(([value, label]) => (
               <div key={label} className="border border-stone-200 bg-white/70 px-4 py-3 shadow-sm dark:border-slate-700 dark:bg-slate-900/70">
                 <p className="text-xl font-black text-stone-950 dark:text-white">{value}</p>

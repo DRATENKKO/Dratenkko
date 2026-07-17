@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LanguageSelector from '../../components/LanguageSelector.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import { locales, defaultLocale, type Locale } from '../../i18n/config';
+
+export function getStaticPaths() { return Object.keys(locales).map((locale) => ({ params: { locale } })); }
+const locale = (Astro.params.locale in locales ? Astro.params.locale : defaultLocale) as Locale;
+const t = locales[locale];
+const wa = `https://wa.me/56936396900?text=${encodeURIComponent(t.whatsapp)}`;
+const sectionIds = ['servicios', 'demos', 'planes', 'portafolio', 'contacto'];
+const ui: Record<Locale, { portfolio: string; author: string; visit: string; collection: string; collectionText: string; explore: string; view: string; templates: string; languages: string; delivery: string; featured: string }> = {
+  es: { portfolio: 'Portafolio', author: 'Autor', visit: 'Visitar portafolio', collection: 'Plantillas con carácter propio', collectionText: 'Once puntos de partida, cada uno con una dirección visual y una experiencia real para celular.', explore: 'Explorar colección', view: 'Ver demo', templates: 'plantillas', languages: 'idiomas', delivery: 'demo express', featured: 'Destacada' },
+  en: { portfolio: 'Portfolio', author: 'Author', visit: 'Visit portfolio', collection: 'Templates with their own character', collectionText: 'Eleven starting points, each with its own visual direction and a real mobile experience.', explore: 'Explore collection', view: 'View demo', templates: 'templates', languages: 'languages', delivery: 'express demo', featured: 'Featured' },
+  pt: { portfolio: 'Portfólio', author: 'Autor', visit: 'Visitar portfólio', collection: 'Modelos com identidade própria', collectionText: 'Onze pontos de partida, cada um com direção visual e experiência real no celular.', explore: 'Explorar coleção', view: 'Ver demo', templates: 'modelos', languages: 'idiomas', delivery: 'demo expressa', featured: 'Destaque' },
+  it: { portfolio: 'Portfolio', author: 'Autore', visit: 'Visita il portfolio', collection: 'Modelli con carattere proprio', collectionText: 'Undici punti di partenza, ognuno con direzione visiva ed esperienza mobile reale.', explore: 'Esplora la collezione', view: 'Vedi demo', templates: 'modelli', languages: 'lingue', delivery: 'demo rapida', featured: 'In evidenza' },
+  ar: { portfolio: 'ملف الأعمال', author: 'المؤلف', visit: 'زيارة ملف الأعمال', collection: 'قوالب بهوية مميزة', collectionText: 'أحد عشر نموذجاً، لكل واحد اتجاه بصري وتجربة حقيقية على الهاتف.', explore: 'استكشف المجموعة', view: 'عرض النموذج', templates: 'قالباً', languages: 'لغات', delivery: 'نموذج سريع', featured: 'مميز' },
+  zh: { portfolio: '作品集', author: '作者', visit: '查看作品集', collection: '各具风格的网站模板', collectionText: '十一个真实起点，各自拥有视觉方向与完整手机体验。', explore: '浏览模板', view: '查看演示', templates: '个模板', languages: '种语言', delivery: '快速演示', featured: '精选' },
+  fr: { portfolio: 'Portfolio', author: 'Auteur', visit: 'Voir le portfolio', collection: 'Des modèles avec leur propre caractère', collectionText: 'Onze points de départ, chacun avec une direction visuelle et une vraie expérience mobile.', explore: 'Explorer la collection', view: 'Voir la démo', templates: 'modèles', languages: 'langues', delivery: 'démo express', featured: 'À la une' },
+  de: { portfolio: 'Portfolio', author: 'Autor', visit: 'Portfolio ansehen', collection: 'Vorlagen mit eigenem Charakter', collectionText: 'Elf Ausgangspunkte mit eigener Bildsprache und echter mobiler Erfahrung.', explore: 'Sammlung entdecken', view: 'Demo ansehen', templates: 'Vorlagen', languages: 'Sprachen', delivery: 'Express-Demo', featured: 'Empfohlen' },
+};
+const navItems = [...t.nav]; navItems[3] = ui[locale].portfolio;
+const demoNotes: Record<Locale, string> = { es: 'Demo navegable para revisar antes de publicar.', en: 'Working demo to review before publishing.', pt: 'Demo navegável para revisar antes de publicar.', it: 'Demo navigabile da rivedere prima della pubblicazione.', ar: 'نموذج قابل للتصفح لمراجعته قبل النشر.', zh: '发布前可浏览并确认的演示。', fr: 'Démo navigable à vérifier avant publication.', de: 'Klickbare Demo zur Prüfung vor der Veröffentlichung.' };
+const categoryLabels: Record<Locale, Record<string, string>> = {
+  es: { services: 'Servicios', food: 'Gastronomía', commerce: 'Comercio', health: 'Salud', tourism: 'Turismo' },
+  en: { services: 'Services', food: 'Food & drink', commerce: 'Commerce', health: 'Health', tourism: 'Tourism' },
+  pt: { services: 'Serviços', food: 'Gastronomia', commerce: 'Comércio', health: 'Saúde', tourism: 'Turismo' },
+  it: { services: 'Servizi', food: 'Gastronomia', commerce: 'Commercio', health: 'Salute', tourism: 'Turismo' },
+  ar: { services: 'خدمات', food: 'مطاعم', commerce: 'تجارة', health: 'صحة', tourism: 'سياحة' },
+  zh: { services: '服务', food: '餐饮', commerce: '商业', health: '健康', tourism: '旅游' },
+  fr: { services: 'Services', food: 'Gastronomie', commerce: 'Commerce', health: 'Santé', tourism: 'Tourisme' },
+  de: { services: 'Dienstleistungen', food: 'Gastronomie', commerce: 'Handel', health: 'Gesundheit', tourism: 'Tourismus' },
+};
+const templates = [
+  ['Belleza & Barbería', 'services', '/template-assets/barberia.webp', '/plantillas/belleza-barberia/'],
+  ['Gastronomía Local', 'food', '/template-assets/gastronomia.webp', '/plantillas/gastronomia-local/'],
+  ['Mudanzas & Fletes', 'services', '/template-assets/mudanzas.webp', '/plantillas/mudanzas-fletes/'],
+  ['Panadería', 'food', '/template-assets/panaderia.webp', '/plantillas/panaderia/'],
+  ['Pastelería', 'food', '/template-assets/pasteleria.webp', '/plantillas/pasteleria/'],
+  ['Panadería & Pastelería', 'food', '/template-assets/panaderia-pasteleria.webp', '/plantillas/panaderia-pasteleria/'],
+  ['Catálogo Light', 'commerce', '/template-assets/catalogo.webp', '/plantillas/catalogo-light/'],
+  ['Botillería Express', 'commerce', '/template-assets/botilleria.webp', '/plantillas/botilleria-express/'],
+  ['Salud & Gestión', 'health', '/template-assets/salud.webp', '/plantillas/salud-gestion/'],
+  ['Servicios de Confianza', 'services', '/template-assets/servicios.webp', '/plantillas/servicios-confianza/'],
+  ['Turismo & Cabañas', 'tourism', '/template-assets/turismo.webp', '/plantillas/turismo-cabanas/'],
+];
+---
+<BaseLayout locale={locale} title={t.title} description={t.description}>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><a class="brand" href={`/${locale}/`}>MAKE<span>THOR</span></a><nav>{navItems.map((item, i) => <a href={`#${sectionIds[i]}`}>{item}</a>)}</nav><LanguageSelector locale={locale} /><details class="mobile-nav"><summary aria-label={locale === 'es' ? 'Abrir menú' : 'Open menu'}><span></span><span></span><span></span></summary><div>{navItems.map((item, i) => <a href={`#${sectionIds[i]}`}>{item}</a>)}<WhatsAppCTA href={wa} label={t.cta} /></div></details><WhatsAppCTA href={wa} label={t.cta} /></header>
+  <main id="main-content">
+    <section class="hero hero-editorial">
+      <div class="hero-copy"><p class="eyebrow"><span></span>{t.proof}</p><h1>{t.hero}</h1><p class="hero-lead">{t.subhero}</p><div class="hero-actions"><WhatsAppCTA href={wa} label={t.cta} /><a class="button-secondary" href="#demos">{ui[locale].explore}<span aria-hidden="true">↘</span></a></div><div class="proof-strip"><div><strong>11</strong><span>{ui[locale].templates}</span></div><div><strong>8</strong><span>{ui[locale].languages}</span></div><div><strong dir="ltr">24–72 h</strong><span>{ui[locale].delivery}</span></div></div></div>
+      <div class="hero-showcase"><div class="browser-frame"><div class="browser-bar"><span></span><span></span><span></span><small>makethor / demo</small></div><img src="/template-assets/gastronomia.webp" alt="Makethor website preview" width="920" height="690" loading="eager" fetchpriority="high" /><div class="browser-caption"><span>01 / 11</span><strong>Gastronomía local</strong></div></div><div class="delivery-card"><span>{ui[locale].featured}</span><strong dir="ltr">24–72 h</strong><p>{demoNotes[locale]}</p></div></div>
+    </section>
+    <section id="servicios" class="section-shell"><div class="section-heading"><div><p class="kicker">01 · {navItems[0]}</p><h2>{t.servicesTitle}</h2></div><p>{t.subhero}</p></div><div class="services-bento">{t.services.map(([title, text], i) => <article class:list={['service-card', { wide: i === 0 }]}><span class="card-index">0{i + 1}</span><h3>{title}</h3><p>{text}</p><div class="card-line"></div></article>)}</div><WhatsAppCTA href={wa} label={t.cta} /></section>
+    <section id="demos" class="templates-section"><div class="section-shell"><div class="section-heading templates-heading"><div><p class="kicker">02 · {navItems[1]}</p><h2>{ui[locale].collection}</h2></div><p>{ui[locale].collectionText}</p></div><div class="template-bento">{templates.map(([title, category, image, href], i) => <article class:list={['template-card', { featured: i < 2 }]}><a href={href} target="_blank" rel="noreferrer" aria-label={`${ui[locale].view}: ${title}`}><div class="template-media"><img src={image} alt={title} width="720" height="540" loading="lazy" /><span class="template-number">{String(i + 1).padStart(2, '0')}</span>{i < 2 && <span class="featured-pill">{ui[locale].featured}</span>}</div><div class="template-info"><div><span>{categoryLabels[locale][category]}</span><h3>{title}</h3></div><span class="template-arrow" aria-hidden="true">↗</span></div></a></article>)}</div><div class="collection-cta"><WhatsAppCTA href={wa} label={t.cta} /><span>{ui[locale].collectionText}</span></div></div></section>
+    <section id="planes" class="section-shell"><div class="section-heading"><div><p class="kicker">03 · {navItems[2]}</p><h2>{t.plansTitle}</h2></div></div><div class="plans plans-premium">{t.plans.map(([name, price, time, detail], i) => <article class:list={{ featured: i === 1 }}><div class="plan-top"><span>0{i + 1}</span>{i === 1 && <small>{ui[locale].featured}</small>}</div><h3>{name}</h3><strong>{price}</strong><p class="plan-time">{time}</p><p>{detail}</p><WhatsAppCTA href={wa} label={t.quote} /></article>)}</div></section>
+    <section class="process process-editorial"><div class="section-shell"><div class="section-heading"><div><p class="kicker">04 · {t.processTitle}</p><h2>{t.processTitle}</h2></div></div><ol>{t.process.map((step, i) => <li><b>0{i + 1}</b><span>{step}</span></li>)}</ol><WhatsAppCTA href={wa} label={t.cta} /></div></section>
+    <section id="portafolio" class="author-section"><div class="section-shell author-card"><div><p class="kicker">05 · {ui[locale].author}</p><h2>{ui[locale].portfolio}</h2></div><a class="portfolio-button" href="https://sebavb.dev" target="_blank" rel="noreferrer"><span>{ui[locale].visit}</span><strong aria-hidden="true">↗</strong></a></div></section>
+    <section id="contacto" class="section-shell faq-section"><div class="section-heading"><div><p class="kicker">06 · {navItems[4]}</p><h2>{t.faqTitle}</h2></div></div><div class="faq">{t.faq.map(([q, a], i) => <details><summary><span>{String(i + 1).padStart(2, '0')}</span>{q}<b aria-hidden="true">+</b></summary><p>{a}</p></details>)}</div></section>
+    <section class="final final-premium"><p class="kicker">Makethor</p><h2>{t.final}</h2><WhatsAppCTA href={wa} label={t.cta} /></section>
+  </main>
+  <footer><a class="brand" href={`/${locale}/`}>MAKE<span>THOR</span></a><span>© {new Date().getFullYear()}</span><a href="https://www.linkedin.com/in/svb404/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/Dratenkko" target="_blank" rel="noreferrer">GitHub</a></footer>
+  <WhatsAppCTA href={wa} label={t.cta} mobile />
+  <script is:inline>
+    const floatingWhatsApp = document.querySelector('.wa-mobile');
+    const pageWhatsAppButtons = document.querySelectorAll('.wa-cta:not(.wa-mobile)');
+    if (floatingWhatsApp && pageWhatsAppButtons.length) {
+      const visibleButtons = new Set();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.isIntersecting ? visibleButtons.add(entry.target) : visibleButtons.delete(entry.target));
+        floatingWhatsApp.classList.toggle('is-visible', visibleButtons.size === 0);
+      }, { threshold: 0.15 });
+      pageWhatsAppButtons.forEach((button) => observer.observe(button));
+    }
+  </script>
+</BaseLayout>

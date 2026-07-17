@@ -526,7 +526,7 @@ export const translations = {
       it: 'Analista di Software | Full Stack Developer',
     },
     description: {
-      es: 'Desarrollo webs, automatizaciones y apps que ayudan a vender, ordenar procesos y ahorrar tiempo. Trabajo con .NET, Python, React y Flutter.',
+      es: 'Desarrollo webs, automatizaciones y apps que ordenan procesos y ahorran tiempo. Trabajo con .NET, Python, React y Flutter.',
       en: 'I build websites, automations and apps that help sell, organize processes and save time. I work with .NET, Python, React and Flutter.',
       pt: 'Crio sites, automações e apps que ajudam a vender, organizar processos e economizar tempo. Trabalho com .NET, Python, React e Flutter.',
       it: 'Creo siti, automazioni e app che aiutano a vendere, organizzare processi e risparmiare tempo. Lavoro con .NET, Python, React e Flutter.',

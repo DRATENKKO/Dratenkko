@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Download,
   Eye,
-  FileText,
   Globe2,
   LayoutTemplate,
   Link2,
@@ -40,8 +39,6 @@ type CreatedPage = {
   businessName: string;
   templateId?: SiteTemplateId;
   templateName: string;
-  planName: string;
-  estimate: string;
   palette: [string, string, string];
   brief: string;
   html: string;
@@ -63,47 +60,44 @@ const templateImages: Record<SiteTemplateId, string> = {
 };
 
 const copy = {
-  eyebrow: { es: 'SVB Studio desbloqueado', en: 'SVB Studio unlocked', pt: 'SVB Studio desbloqueado', it: 'SVB Studio sbloccato' },
+  eyebrow: { es: 'Creador de plantillas desbloqueado', en: 'Template creator unlocked', pt: 'Criador de templates desbloqueado', it: 'Creatore di template sbloccato' },
   title: {
-    es: 'Genera demos reales para vender páginas en minutos.',
-    en: 'Generate real demos to sell websites in minutes.',
-    pt: 'Gere demos reais para vender sites em minutos.',
-    it: 'Genera demo reali per vendere siti in pochi minuti.',
+    es: 'Crea tu plantilla.',
+    en: 'Create your template.',
+    pt: 'Crie seu template.',
+    it: 'Crea il tuo template.',
   },
   text: {
-    es: 'Elige una plantilla, escribe el brief del cliente y MiniMax adapta una landing completa con estilo comercial. Luego puedes abrirla, descargarla y guardarla como página creada.',
-    en: 'Pick a template, write the client brief and MiniMax adapts a complete commercial landing. Then you can open it, download it and save it as a created page.',
-    pt: 'Escolha um modelo, escreva o brief do cliente e a MiniMax adapta uma landing comercial completa. Depois você pode abrir, baixar e salvar como página criada.',
-    it: 'Scegli un modello, scrivi il brief del cliente e MiniMax adatta una landing commerciale completa. Poi puoi aprirla, scaricarla e salvarla come pagina creata.',
+    es: 'Elige un diseño, sube tu logo, ajusta los colores y deja que MiniMax adapte el contenido. Después puedes verla, publicarla y guardarla en tu colección.',
+    en: 'Choose a design, upload your logo, adjust the colors and let MiniMax adapt the content. Then preview, publish and save it to your collection.',
+    pt: 'Escolha um design, envie seu logo, ajuste as cores e deixe a MiniMax adaptar o conteúdo. Depois visualize, publique e salve na sua coleção.',
+    it: 'Scegli un design, carica il logo, regola i colori e lascia che MiniMax adatti i contenuti. Poi visualizza, pubblica e salva nella raccolta.',
   },
-  builder: { es: 'Constructor de propuesta', en: 'Proposal builder', pt: 'Construtor de proposta', it: 'Builder proposta' },
+  builder: { es: 'Crea tu plantilla', en: 'Create your template', pt: 'Crie seu template', it: 'Crea il tuo template' },
   templates: { es: 'Plantillas disponibles', en: 'Available templates', pt: 'Modelos disponíveis', it: 'Modelli disponibili' },
   business: { es: 'Nombre del negocio', en: 'Business name', pt: 'Nome do negócio', it: 'Nome attività' },
   logo: { es: 'Iniciales / logo', en: 'Initials / logo', pt: 'Iniciais / logo', it: 'Iniziali / logo' },
   brief: { es: 'Brief del cliente', en: 'Client brief', pt: 'Brief do cliente', it: 'Brief cliente' },
-  plan: { es: 'Plan a vender', en: 'Plan to sell', pt: 'Plano para vender', it: 'Piano da vendere' },
   palette: { es: 'Paleta', en: 'Palette', pt: 'Paleta', it: 'Palette' },
   suggestion: { es: 'Ajuste recomendado', en: 'Recommended tuning', pt: 'Ajuste recomendado', it: 'Regolazione consigliata' },
   apply: { es: 'Aplicar', en: 'Apply', pt: 'Aplicar', it: 'Applica' },
-  generate: { es: 'Crear demo con MiniMax', en: 'Create demo with MiniMax', pt: 'Criar demo com MiniMax', it: 'Crea demo con MiniMax' },
-  generating: { es: 'Creando demo...', en: 'Creating demo...', pt: 'Criando demo...', it: 'Creazione demo...' },
-  preview: { es: 'Vista de venta', en: 'Sales preview', pt: 'Prévia de venda', it: 'Anteprima vendita' },
+  generate: { es: 'Crear plantilla con MiniMax', en: 'Create template with MiniMax', pt: 'Criar template com MiniMax', it: 'Crea template con MiniMax' },
+  generating: { es: 'Creando plantilla...', en: 'Creating template...', pt: 'Criando template...', it: 'Creazione template...' },
+  preview: { es: 'Vista previa', en: 'Preview', pt: 'Prévia', it: 'Anteprima' },
   open: { es: 'Abrir como página', en: 'Open as page', pt: 'Abrir como página', it: 'Apri come pagina' },
   save: { es: 'Guardar página', en: 'Save page', pt: 'Salvar página', it: 'Salva pagina' },
   download: { es: 'Descargar HTML', en: 'Download HTML', pt: 'Baixar HTML', it: 'Scarica HTML' },
   whatsapp: { es: 'Enviar propuesta', en: 'Send proposal', pt: 'Enviar proposta', it: 'Invia proposta' },
-  created: { es: 'Páginas creadas', en: 'Created pages', pt: 'Páginas criadas', it: 'Pagine create' },
-  emptyTitle: { es: 'Aún no hay demos guardadas', en: 'No saved demos yet', pt: 'Ainda não há demos salvas', it: 'Nessuna demo salvata' },
-  emptyPreviewTitle: { es: 'La demo aparecerá aquí', en: 'The demo will appear here', pt: 'A demo aparecerá aqui', it: 'La demo apparirà qui' },
-  emptyPreviewText: { es: 'Completa el brief y crea una página.', en: 'Complete the brief and create a page.', pt: 'Complete o brief e crie uma página.', it: 'Completa il brief e crea una pagina.' },
-  saved: { es: 'Página guardada en la biblioteca.', en: 'Page saved to the library.', pt: 'Página salva na biblioteca.', it: 'Pagina salvata nella libreria.' },
-  deleted: { es: 'Página eliminada.', en: 'Page deleted.', pt: 'Página excluída.', it: 'Pagina eliminata.' },
-  fallback: { es: 'Si MiniMax tarda o falla, queda una versión local editable de respaldo.', en: 'If MiniMax is slow or fails, an editable local backup remains.', pt: 'Se a MiniMax demorar ou falhar, fica uma versão local editável.', it: 'Se MiniMax tarda o fallisce, resta una versione locale modificabile.' },
+  created: { es: 'Plantillas realizadas', en: 'Created templates', pt: 'Templates criados', it: 'Template creati' },
+  emptyTitle: { es: 'Aún no hay plantillas guardadas', en: 'No saved templates yet', pt: 'Ainda não há templates salvos', it: 'Nessun template salvato' },
+  emptyPreviewTitle: { es: 'Tu plantilla aparecerá aquí', en: 'Your template will appear here', pt: 'Seu template aparecerá aqui', it: 'Il template apparirà qui' },
+  emptyPreviewText: { es: 'Completa los datos y crea tu plantilla.', en: 'Complete the details and create your template.', pt: 'Complete os dados e crie seu template.', it: 'Completa i dati e crea il template.' },
+  saved: { es: 'Plantilla guardada en la biblioteca.', en: 'Template saved to the library.', pt: 'Template salvo na biblioteca.', it: 'Template salvato nella libreria.' },
+  deleted: { es: 'Plantilla eliminada.', en: 'Template deleted.', pt: 'Template excluído.', it: 'Template eliminato.' },
+  fallback: { es: 'Siempre te avisaremos si MiniMax falla, responde con problemas o no respeta la plantilla elegida.', en: 'We will always tell you if MiniMax fails, responds poorly or does not follow the selected template.', pt: 'Sempre avisaremos se a MiniMax falhar, responder mal ou não respeitar o template escolhido.', it: 'Ti avviseremo sempre se MiniMax fallisce, risponde male o non rispetta il template scelto.' },
   primary: { es: 'Principal', en: 'Primary', pt: 'Principal', it: 'Primario' },
   soft: { es: 'Fondo', en: 'Soft', pt: 'Fundo', it: 'Sfondo' },
   accent: { es: 'Texto', en: 'Accent', pt: 'Texto', it: 'Testo' },
-  sourceMiniMax: { es: 'Generado con MiniMax.', en: 'Generated with MiniMax.', pt: 'Gerado com MiniMax.', it: 'Generato con MiniMax.' },
-  sourceLocal: { es: 'Respaldo local editable.', en: 'Editable local backup.', pt: 'Backup local editável.', it: 'Backup locale modificabile.' },
   remove: { es: 'Eliminar', en: 'Delete', pt: 'Excluir', it: 'Elimina' },
   load: { es: 'Cargar', en: 'Load', pt: 'Carregar', it: 'Carica' },
   uploadLogo: { es: 'Subir logo', en: 'Upload logo', pt: 'Enviar logo', it: 'Carica logo' },
@@ -117,45 +111,6 @@ const copy = {
   publishError: { es: 'No se pudo publicar. La demo sigue disponible localmente.', en: 'Could not publish. The demo remains available locally.', pt: 'Não foi possível publicar. A demo continua disponível localmente.', it: 'Pubblicazione non riuscita. La demo resta disponibile in locale.' },
 } as const;
 
-const plans = [
-  {
-    id: 'basic',
-    estimate: '$89.990 - $119.990 CLP',
-    name: { es: 'Básico Web', en: 'Basic Website', pt: 'Site Básico', it: 'Sito Base' },
-    details: { es: 'Landing lista para presencia rápida.', en: 'Landing for a fast online presence.', pt: 'Landing para presença rápida.', it: 'Landing per presenza rapida.' },
-    features: {
-      es: ['1 página', 'WhatsApp directo', 'SEO básico'],
-      en: ['1 page', 'Direct WhatsApp', 'Basic SEO'],
-      pt: ['1 página', 'WhatsApp direto', 'SEO básico'],
-      it: ['1 pagina', 'WhatsApp diretto', 'SEO base'],
-    },
-  },
-  {
-    id: 'pro',
-    estimate: '$159.990 - $229.990 CLP',
-    name: { es: 'Pro Negocio', en: 'Business Pro', pt: 'Negócio Pro', it: 'Business Pro' },
-    details: { es: 'Web comercial con más secciones y copy de venta.', en: 'Commercial website with more sections and sales copy.', pt: 'Site comercial com mais seções e copy de venda.', it: 'Sito commerciale con più sezioni e copy di vendita.' },
-    features: {
-      es: ['Hasta 4 páginas', 'Formulario/leads', 'Galería o catálogo'],
-      en: ['Up to 4 pages', 'Form/leads', 'Gallery or catalog'],
-      pt: ['Até 4 páginas', 'Formulário/leads', 'Galeria ou catálogo'],
-      it: ['Fino a 4 pagine', 'Form/lead', 'Galleria o catalogo'],
-    },
-  },
-  {
-    id: 'system',
-    estimate: 'Desde $289.990 CLP',
-    name: { es: 'Full Sistema', en: 'Full System', pt: 'Sistema Full', it: 'Sistema Full' },
-    details: { es: 'Base para panel, automatización o integración API.', en: 'Base for dashboard, automation or API integration.', pt: 'Base para painel, automação ou integração API.', it: 'Base per pannello, automazione o integrazione API.' },
-    features: {
-      es: ['Web + panel', 'IA/API', 'Acompañamiento'],
-      en: ['Website + panel', 'AI/API', 'Launch support'],
-      pt: ['Site + painel', 'IA/API', 'Apoio'],
-      it: ['Sito + pannello', 'IA/API', 'Supporto'],
-    },
-  },
-] as const;
-
 const defaultBrief: Record<SupportedLanguage, string> = {
   es: 'Negocio local en Santiago que necesita una web elegante, rápida y clara. Quiere recibir consultas por WhatsApp, mostrar servicios y generar confianza en clientes nuevos.',
   en: 'Local business that needs an elegant, fast and clear website. It wants WhatsApp inquiries, services display and trust for new clients.',
@@ -165,10 +120,6 @@ const defaultBrief: Record<SupportedLanguage, string> = {
 
 function read(value: LangCopy, language: SupportedLanguage) {
   return value[language] || value.es;
-}
-
-function readList(value: Record<SupportedLanguage, readonly string[]>, language: SupportedLanguage) {
-  return [...(value[language] || value.es)];
 }
 
 function slug(value: string) {
@@ -253,7 +204,6 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
   const [logoText, setLogoText] = useState('CD');
   const [logoDataUrl, setLogoDataUrl] = useState('');
   const [brief, setBrief] = useState(defaultBrief.es);
-  const [planId, setPlanId] = useState<typeof plans[number]['id']>('pro');
   const [primaryColor, setPrimaryColor] = useState('#0f766e');
   const [secondaryColor, setSecondaryColor] = useState('#ecfeff');
   const [accentColor, setAccentColor] = useState('#10201d');
@@ -261,13 +211,11 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [status, setStatus] = useState('');
+  const [statusKind, setStatusKind] = useState<'success' | 'warning' | 'neutral'>('neutral');
   const [savedPages, setSavedPages] = useState<CreatedPage[]>(readSavedPages);
   const [ownerId] = useState(getStudioOwner);
 
   const templateText = useMemo(() => getSiteTemplateText(templateId, current), [current, templateId]);
-  const selectedPlan = useMemo(() => plans.find((plan) => plan.id === planId) || plans[1], [planId]);
-  const planName = read(selectedPlan.name, current);
-  const planFeatures = readList(selectedPlan.features, current);
   const colorSuggestion = useMemo(() => getColorSuggestions(templateId, primaryColor, current), [current, primaryColor, templateId]);
   const iframeHtml = generatedHtml || emptyPreviewHtml(copy, current);
 
@@ -315,11 +263,10 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
     event.preventDefault();
     setIsGenerating(true);
     setStatus('');
+    setStatusKind('neutral');
 
-    const commercialBrief = [
+    const templateBrief = [
       brief,
-      `${read(copy.plan, current)}: ${planName}.`,
-      `Estimate: ${selectedPlan.estimate}.`,
       `Template sections: ${templateText.sections.join(', ')}.`,
     ].join('\n');
 
@@ -331,18 +278,16 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
       primaryColor,
       secondaryColor,
       accentColor,
-      businessDetails: commercialBrief,
+      businessDetails: templateBrief,
       templateName: templateText.name,
       templateDescription: templateText.description,
       templateSections: templateText.sections,
-      plan: planName,
-      estimate: selectedPlan.estimate,
-      addOns: planFeatures,
       language: current,
     });
 
     setGeneratedHtml(result.html);
-    setStatus(result.source === 'minimax' ? read(copy.sourceMiniMax, current) : result.note || read(copy.sourceLocal, current));
+    setStatus(result.note);
+    setStatusKind(result.quality === 'ok' ? 'success' : 'warning');
     setIsGenerating(false);
   };
 
@@ -365,8 +310,6 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
       businessName,
       templateId,
       templateName: templateText.name,
-      planName,
-      estimate: selectedPlan.estimate,
       palette: [primaryColor, secondaryColor, accentColor],
       brief,
       html,
@@ -385,11 +328,13 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
       setSavedPages(pages);
       writeSavedPages(pages);
       setStatus(read(copy.published, current));
+      setStatusKind('success');
     } catch {
       const pages = [localPage, ...savedPages].slice(0, 18);
       setSavedPages(pages);
       writeSavedPages(pages);
       setStatus(read(copy.publishError, current));
+      setStatusKind('warning');
     } finally {
       setIsPublishing(false);
     }
@@ -400,6 +345,7 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
     setSavedPages(pages);
     writeSavedPages(pages);
     setStatus(read(copy.deleted, current));
+    setStatusKind('neutral');
     try {
       await fetch(`${templateSitesApiUrl}/${id}`, { method: 'DELETE', headers: { 'X-Studio-Owner': ownerId } });
     } catch {
@@ -431,6 +377,7 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
       }
     } catch {
       setStatus(read(copy.publishError, current));
+      setStatusKind('warning');
     }
   };
 
@@ -442,40 +389,32 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
       setLogoDataUrl(optimized);
       setGeneratedHtml('');
       setStatus('');
+      setStatusKind('neutral');
     } catch {
       setStatus(read(copy.uploadError, current));
+      setStatusKind('warning');
     } finally {
       event.target.value = '';
     }
   };
 
   const whatsappMessage = encodeURIComponent([
-    'Hola Sebastian, tengo una demo web lista para revisar.',
+    'Hola Sebastian, tengo una plantilla lista para revisar.',
     `Negocio: ${businessName}`,
     `Plantilla: ${templateText.name}`,
-    `Plan: ${planName}`,
-    `Estimado: ${selectedPlan.estimate}`,
   ].join('\n'));
 
   return (
     <section id="crear-web" className="relative overflow-hidden border-y border-slate-200 bg-[#f8fafc] py-20 text-slate-950 dark:border-white/10 dark:bg-slate-950 dark:text-white sm:py-24">
       <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(120deg,rgba(14,165,233,0.10),transparent_34%),linear-gradient(300deg,rgba(16,185,129,0.10),transparent_30%)]" />
       <div className="container relative mx-auto max-w-7xl px-4">
-        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+        <div className="max-w-3xl">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-4 py-2 text-sm font-black text-sky-700 shadow-sm dark:border-sky-300/20 dark:bg-white/5 dark:text-sky-200">
               <Sparkles size={16} /> {read(copy.eyebrow, current)}
             </p>
             <h2 className="mt-5 max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">{read(copy.title, current)}</h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">{read(copy.text, current)}</p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[read(copy.templates, current), read(copy.preview, current), read(copy.created, current)].map((item, index) => (
-              <div key={item} className="rounded-2xl border border-white bg-white/80 p-4 shadow-[0_18px_45px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-white/[0.05]">
-                <p className="text-3xl font-black text-sky-700 dark:text-sky-200">0{index + 1}</p>
-                <p className="mt-2 text-sm font-black">{item}</p>
-              </div>
-            ))}
           </div>
         </div>
 
@@ -526,22 +465,6 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
             </div>
 
             <div className="mt-5">
-              <p className="mb-3 flex items-center gap-2 text-sm font-black"><FileText size={16} />{read(copy.plan, current)}</p>
-              <div className="grid gap-3 lg:grid-cols-3">
-                {plans.map((plan) => {
-                  const selected = plan.id === planId;
-                  return (
-                    <button key={plan.id} type="button" onClick={() => setPlanId(plan.id)} className={`rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 ${selected ? 'border-emerald-500 bg-emerald-50 text-emerald-950 shadow-sm dark:border-emerald-300/50 dark:bg-emerald-400/10 dark:text-white' : 'border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200'}`}>
-                      <p className="font-black">{read(plan.name, current)}</p>
-                      <p className="mt-1 text-xs leading-5 opacity-75">{read(plan.details, current)}</p>
-                      <p className="mt-3 text-sm font-black text-emerald-700 dark:text-emerald-200">{plan.estimate}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-5">
               <p className="mb-3 flex items-center gap-2 text-sm font-black"><Palette size={16} />{read(copy.palette, current)}</p>
               <div className="grid grid-cols-3 gap-3">
                 {[
@@ -582,7 +505,7 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="flex items-center gap-2 text-sm font-black text-slate-700 dark:text-slate-200"><Eye size={16} />{read(copy.preview, current)}</p>
-                  {status && <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{status}</p>}
+                  {status && <p role="status" aria-live="polite" className={`mt-2 inline-flex rounded-full px-3 py-1.5 text-xs font-black ${statusKind === 'success' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-200' : statusKind === 'warning' ? 'bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-100' : 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300'}`}>{status}</p>}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" onClick={() => openHtmlPage(generatedHtml || iframeHtml)} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black text-slate-950 ring-1 ring-slate-200 transition hover:-translate-y-0.5"><ArrowUpRight size={16} />{read(copy.open, current)}</button>
@@ -610,7 +533,7 @@ export const CreateYourWeb = ({ language }: { language: string }) => {
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="font-black">{page.businessName}</p>
-                          <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{page.templateName} · {page.estimate}</p>
+                          <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{page.templateName}</p>
                         </div>
                         <div className="flex -space-x-1">{page.palette.map((color) => <span key={color} className="h-5 w-5 rounded-full ring-2 ring-white dark:ring-slate-900" style={{ backgroundColor: color }} />)}</div>
                       </div>

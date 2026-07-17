@@ -10,7 +10,7 @@ routes = [
 ]
 
 [vars]
-SITE_ORIGIN = "https://sebavb.dev,https://www.sebavb.dev,https://sebavb-portfolio.pages.dev"
+SITE_ORIGIN = "https://sebavb.dev,https://www.sebavb.dev,https://makethor.pages.dev"
 MINIMAX_MODEL = "MiniMax-M3"
 
 # Required secrets:

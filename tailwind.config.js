@@ -2,6 +2,7 @@
 export default {
   content: [
     "./src/**/*.{js,ts,jsx,tsx}",
+    "./makethor/src/**/*.{js,ts,jsx,tsx}",
   ],
   darkMode: 'class', // Habilita el modo oscuro basado en una clase
   theme: {
