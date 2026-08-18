@@ -1,5 +1,5 @@
 {
-    "homepage": "https://<Dratenkko>.github.io/<Dratenkko>",
+    "homepage": "https://sebavb.dev",
     "scripts": {
         "dev": "vite",
         "build": "tsc -b && vite build",
@@ -12,6 +12,8 @@
     "version": "0.0.0",
     "type": "module",
     "dependencies": {
+        "@fontsource-variable/geist": "^5.2.8",
+        "@fontsource-variable/ibm-plex-sans": "^5.2.7",
         "@formspree/react": "^3.0.0",
         "@fortawesome/fontawesome-svg-core": "^6.7.2",
         "@fortawesome/free-solid-svg-icons": "^6.7.2",
