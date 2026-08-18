@@ -393,7 +393,6 @@ export const GitHubStats = ({ language }: GitHubStatsProps) => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.08 * index }}
-                  whileHover={reducedMotion ? {} : { y: -4 }}
                   className="group border border-stone-200 bg-white p-5 shadow-[0_14px_38px_rgba(41,37,36,0.06)] transition hover:border-stone-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600"
                 >
                   <div className="mb-3 flex items-start justify-between">
@@ -409,12 +408,12 @@ export const GitHubStats = ({ language }: GitHubStatsProps) => {
                   <p className="mb-3 line-clamp-2 text-sm text-stone-500 dark:text-slate-400">{repo.description || text(copy.noDescription, current)}</p>
                   <div className="flex items-center justify-between">
                     {repo.language && (
-                      <span className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-semibold" style={{ backgroundColor: `${getLanguageColor(repo.language)}20`, color: getLanguageColor(repo.language) }}>
+                      <span className="inline-flex items-center gap-1.5 border border-stone-200 bg-stone-50 px-2 py-1 text-xs font-semibold text-stone-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
                         <span className="h-2 w-2" style={{ backgroundColor: getLanguageColor(repo.language) }} />
                         {repo.language}
                       </span>
                     )}
-                    <span className="text-xs text-stone-400 dark:text-slate-500">{timeAgo(repo.updated_at, current)}</span>
+                    <span className="text-xs text-stone-600 dark:text-slate-300">{timeAgo(repo.updated_at, current)}</span>
                   </div>
                 </motion.a>
               ))

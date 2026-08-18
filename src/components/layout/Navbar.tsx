@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import type { MouseEvent as ReactMouseEvent } from 'react';
-import { Globe, Menu, MessageCircle, Moon, Sun, X } from 'lucide-react';
-import { contactInfo, languageOptions, translations } from '../../data/constants';
+import { Check, ChevronDown, Globe, Menu, Moon, Sun, X } from 'lucide-react';
+import { languageOptions, translations } from '../../data/constants';
 import { useSectionObserver } from '../../hooks/useSectionObserver';
 
 interface NavbarProps {
@@ -13,11 +13,9 @@ interface NavbarProps {
   toggleLanguage: (lang: string) => void;
   setIsMenuOpen: (open: boolean) => void;
   setIsLanguageMenuOpen: (open: boolean) => void;
-  onLogoPress?: () => void;
-  showWebCreator?: boolean;
 }
 
-const publicSectionIds = ['inicio', 'experiencia', 'habilidades', 'proyectos', 'plantillas', 'credenciales', 'contacto'];
+const sectionIds = ['inicio', 'experiencia', 'habilidades', 'proyectos', 'credenciales', 'contacto'];
 
 const navCopy = {
   skip: { es: 'Saltar al contenido principal', en: 'Skip to main content', pt: 'Ir para o conteúdo principal', it: 'Vai al contenuto principale' },
@@ -25,7 +23,6 @@ const navCopy = {
   light: { es: 'Cambiar a modo claro', en: 'Switch to light mode', pt: 'Mudar para modo claro', it: 'Passa alla modalità chiara' },
   dark: { es: 'Cambiar a modo oscuro', en: 'Switch to dark mode', pt: 'Mudar para modo escuro', it: 'Passa alla modalità scura' },
   menu: { es: 'Menú', en: 'Menu', pt: 'Menu', it: 'Menu' },
-  whatsapp: { es: 'WhatsApp', en: 'WhatsApp', pt: 'WhatsApp', it: 'WhatsApp' },
 } as const;
 
 function label<T extends Readonly<Record<string, string>>>(value: T, language: string) {
@@ -41,13 +38,8 @@ export const Navbar = ({
   toggleLanguage,
   setIsMenuOpen,
   setIsLanguageMenuOpen,
-  onLogoPress,
-  showWebCreator = false,
 }: NavbarProps) => {
   const t = translations;
-  const sectionIds = showWebCreator
-    ? ['inicio', 'experiencia', 'habilidades', 'proyectos', 'plantillas', 'crear-web', 'credenciales', 'contacto']
-    : publicSectionIds;
   const activeSection = useSectionObserver(sectionIds);
 
   const handleNavClick = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
@@ -97,8 +89,6 @@ export const Navbar = ({
     { href: '#experiencia', label: t.nav.experience },
     { href: '#habilidades', label: t.nav.skills },
     { href: '#proyectos', label: t.nav.projects },
-    { href: '#plantillas', label: { es: 'Plantillas', en: 'Templates', pt: 'Templates', it: 'Template' } },
-    ...(showWebCreator ? [{ href: '#crear-web', label: { es: 'Crea tu web', en: 'Create web', pt: 'Criar site', it: 'Crea sito' } }] : []),
     { href: '#credenciales', label: t.nav.certificates },
     { href: '#contacto', label: t.nav.contact },
   ];
@@ -108,7 +98,7 @@ export const Navbar = ({
       {/* Skip link for accessibility */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-stone-950 focus:px-4 focus:py-2 focus:text-white"
       >
         {label(navCopy.skip, language)}
       </a>
@@ -116,7 +106,7 @@ export const Navbar = ({
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-deep-ocean/95 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-700/50 shadow-sm"
+        className="fixed inset-x-0 top-0 z-40 border-b border-stone-200/80 bg-[var(--color-paper)] backdrop-blur-xl dark:border-slate-800"
         role="navigation"
         aria-label={label(navCopy.navigation, language)}
       >
@@ -131,7 +121,6 @@ export const Navbar = ({
               className="text-lg sm:text-xl font-black tracking-tight text-stone-950 transition hover:text-sky-700 dark:text-white dark:hover:text-sky-300"
               aria-label="Inicio - Sebastian Vargas Portfolio"
               onClick={(event) => {
-                onLogoPress?.();
                 handleNavClick(event, '#inicio');
               }}
             >
@@ -149,18 +138,18 @@ export const Navbar = ({
                     href={item.href}
                     onClick={(event) => handleNavClick(event, item.href)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`px-3 py-2 text-sm font-medium rounded-lg transition-all relative ${
+                    className={`relative whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40'
-                        : 'text-gray-700 dark:text-gray-300 hover:text-sky-700 dark:hover:text-sky-300 hover:bg-gray-100/50 dark:hover:bg-gray-800/50'
+                        ? 'text-sky-700 dark:text-sky-300'
+                        : 'text-stone-700 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white'
                     }`}
                   >
                     {item.label[language as keyof typeof item.label]}
                     {isActive && (
                       <motion.div
                         layoutId="active-nav-indicator"
-                        className="absolute bottom-0 left-2 right-2 h-0.5 bg-sky-600 rounded-full"
-                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                        className="absolute inset-x-2 bottom-0 h-px bg-sky-700 dark:bg-sky-300"
+                        transition={{ duration: 0.18 }}
                       />
                     )}
                   </a>
@@ -170,20 +159,10 @@ export const Navbar = ({
 
             {/* Controls - Right side */}
             <div className="flex items-center gap-2">
-              <a
-                href={contactInfo.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="hidden lg:inline-flex min-h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
-                aria-label={language === 'es' ? 'Hablemos por WhatsApp' : 'Talk on WhatsApp'}
-              >
-                <MessageCircle size={16} aria-hidden="true" />
-                {label(navCopy.whatsapp, language)}
-              </a>
               {/* Dark Mode Toggle */}
               <motion.button
                 onClick={toggleDarkMode}
-                className="relative p-2 rounded-xl bg-stone-100 dark:bg-gray-800 hover:bg-stone-200 dark:hover:bg-gray-700 border border-stone-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-200"
+                className="relative grid min-h-11 min-w-11 place-items-center border border-stone-300 bg-transparent text-stone-800 transition-colors hover:border-stone-500 dark:border-slate-700 dark:text-slate-100 dark:hover:border-slate-500"
                 whileTap={{ scale: 0.95 }}
                 aria-label={isDarkMode ? label(navCopy.light, language) : label(navCopy.dark, language)}
                 title={isDarkMode ? label(navCopy.light, language) : label(navCopy.dark, language)}
@@ -209,7 +188,7 @@ export const Navbar = ({
               <motion.div className="relative" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }}>
                 <button
                   onClick={() => setIsLanguageMenuOpen(!isLanguageMenuOpen)}
-                  className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-stone-100 dark:bg-gray-800 hover:bg-stone-200 dark:hover:bg-gray-700 border border-stone-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-200"
+                  className="flex min-h-11 items-center gap-1.5 border border-stone-300 bg-transparent px-2.5 py-2 transition-colors hover:border-stone-500 dark:border-slate-700 dark:hover:border-slate-500"
                   aria-label={t.changeLanguage[language as keyof typeof t.changeLanguage]}
                   aria-expanded={isLanguageMenuOpen}
                   aria-haspopup="listbox"
@@ -218,9 +197,7 @@ export const Navbar = ({
                   <div className="w-8 h-5 sm:w-10 sm:h-6 flex items-center justify-center overflow-hidden rounded-md shadow inner-shadow-sm">
                     {Flags[language]}
                   </div>
-                  <svg className="w-3 h-3 text-sky-700 dark:text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <ChevronDown size={14} className="text-sky-700 dark:text-sky-300" aria-hidden="true" />
                 </button>
 
                 <AnimatePresence>
@@ -248,7 +225,7 @@ export const Navbar = ({
                           aria-selected={language === option.code}
                           className={`w-full px-4 py-3 text-left flex items-center gap-3 transition-colors ${
                             language === option.code
-                              ? 'bg-stone-950 text-white dark:bg-white dark:text-slate-950'
+                              ? 'bg-stone-950 text-white dark:bg-slate-50 dark:text-slate-950'
                               : 'text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800'
                           }`}
                         >
@@ -261,9 +238,7 @@ export const Navbar = ({
                             <p className="font-semibold text-sm">{option.name}</p>
                           </div>
                           {language === option.code && (
-                            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                            </svg>
+                            <Check size={16} aria-hidden="true" />
                           )}
                         </button>
                       ))}
@@ -274,7 +249,7 @@ export const Navbar = ({
 
               {/* Mobile Menu Button */}
               <motion.button
-                className="xl:hidden p-3 min-w-[48px] min-h-[48px] rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all flex items-center justify-center"
+                className="flex min-h-12 min-w-12 items-center justify-center border border-stone-300 bg-transparent transition-colors hover:border-stone-500 dark:border-slate-700 dark:hover:border-slate-500 xl:hidden"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 whileTap={{ scale: 0.95 }}
                 aria-label={label(navCopy.menu, language)}
@@ -291,28 +266,12 @@ export const Navbar = ({
             {isMenuOpen && (
               <motion.div
                 id="mobile-menu"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
                 className="xl:hidden py-3 mt-2 border-t border-gray-200 dark:border-gray-700"
               >
-                <motion.a
-                  href={contactInfo.whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.02 }}
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    setIsLanguageMenuOpen(false);
-                  }}
-                  className="mb-2 flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white shadow-sm transition hover:bg-emerald-500"
-                >
-                  <MessageCircle size={18} aria-hidden="true" />
-                  {language === 'es' ? 'Hablemos por WhatsApp' : 'Talk on WhatsApp'}
-                </motion.a>
                 {navItems.map((item, i) => {
                   const sectionId = item.href.replace('#', '');
                   const isActive = activeSection === sectionId;
@@ -325,7 +284,7 @@ export const Navbar = ({
                       transition={{ delay: i * 0.05 }}
                       onClick={(event) => handleNavClick(event, item.href)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`flex items-center px-4 py-3 rounded-xl my-0.5 font-medium ${
+                      className={`my-0.5 flex min-h-12 items-center whitespace-nowrap px-4 py-3 font-medium ${
                         isActive
                           ? 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40'
                           : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'

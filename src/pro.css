@@ -1,20 +1,23 @@
+/* Hallmark · genre: editorial · macrostructure: Split Studio · theme: Studio · enrichment: none · nav: N1b links=6 dropdowns=none scroll=always-solid · footer: Ft1 wordmark=2xl tagline=roman links=inline · H2 ratio=7/5 proof=pull-quote divider=negative-space · contrast: pass (40-41) · slop: pass (42-49) · mobile: pass (34, 49, 50-57) */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
 .portfolio-pro {
-  background: #fbfaf7;
-  color: #292524;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  min-width: 0;
   overflow-x: clip;
 }
 
-.dark .portfolio-pro {
-  background: #020617;
-  color: #e2e8f0;
+.portfolio-pro,
+.portfolio-pro button,
+.portfolio-pro input,
+.portfolio-pro textarea {
+  font-family: var(--font-body);
 }
 
-.portfolio-pro *,
-.portfolio-pro *::before,
-.portfolio-pro *::after {
-  transition-property: color, background-color, border-color, opacity, box-shadow;
-  transition-duration: 180ms;
-  transition-timing-function: ease;
+.portfolio-pro .font-serif,
+.portfolio-pro .hero-name {
+  font-family: var(--font-display);
+  font-style: normal;
 }
 
 .portfolio-pro h1,
@@ -22,6 +25,13 @@
 .portfolio-pro h3,
 .portfolio-pro h4 {
   letter-spacing: -0.025em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-pro .hero-name {
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
 .portfolio-pro section:not(#inicio) {
@@ -31,31 +41,26 @@
 .portfolio-pro .gradient-text,
 .portfolio-pro [class*="bg-gradient-to-r"][class*="bg-clip-text"] {
   background: none !important;
-  -webkit-background-clip: initial !important;
   background-clip: initial !important;
+  -webkit-background-clip: initial !important;
   -webkit-text-fill-color: currentColor !important;
-  color: #292524 !important;
-}
-
-.dark .portfolio-pro .gradient-text,
-.dark .portfolio-pro [class*="bg-gradient-to-r"][class*="bg-clip-text"] {
-  color: #f8fafc !important;
+  color: var(--color-ink) !important;
 }
 
 .portfolio-pro .card {
-  border-radius: 1.25rem;
-  border: 1px solid #e7e5e4;
-  box-shadow: 0 16px 44px rgba(41, 37, 36, 0.055);
-}
-
-.dark .portfolio-pro .card {
-  border-color: #1e293b;
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-card);
 }
 
 .portfolio-pro .card:hover {
   transform: none;
-  box-shadow: 0 20px 55px rgba(41, 37, 36, 0.08);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.portfolio-pro .editorial-grid {
+  background-image: var(--grid-image);
+  background-size: 44px 44px;
 }
 
 .portfolio-pro a,
@@ -63,18 +68,53 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.portfolio-pro a,
+.portfolio-pro button,
+.portfolio-pro input,
+.portfolio-pro textarea {
+  border-radius: var(--radius-control);
+}
+
+.portfolio-pro a,
+.portfolio-pro button,
+.portfolio-pro [role='button'] {
+  white-space: nowrap;
+}
+
+.portfolio-pro .project-card {
+  white-space: normal;
+}
+
+.portfolio-pro .pro-cta,
+.portfolio-pro .pro-icon-link {
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.portfolio-pro .pro-cta:hover,
+.portfolio-pro .pro-icon-link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.portfolio-pro .pro-cta:active,
+.portfolio-pro .pro-icon-link:active {
+  transform: translateY(1px);
+}
+
 .portfolio-pro :focus-visible {
-  outline: 2px solid #1c1917;
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
-.dark .portfolio-pro :focus-visible {
-  outline-color: #f8fafc;
-}
-
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   .portfolio-pro section {
     overflow-wrap: anywhere;
+  }
+
+  .portfolio-pro a,
+  .portfolio-pro button,
+  .portfolio-pro [role='button'] {
+    min-height: 44px;
   }
 }
 
@@ -82,8 +122,9 @@
   .portfolio-pro *,
   .portfolio-pro *::before,
   .portfolio-pro *::after {
+    animation-duration: 150ms !important;
+    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-    animation: none !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 150ms !important;
   }
 }

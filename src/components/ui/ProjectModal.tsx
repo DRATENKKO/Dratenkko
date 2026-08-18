@@ -232,7 +232,7 @@ export const ProjectModal = ({ project, onClose, language }: ProjectModalProps) 
                           <button
                             key={idx}
                             onClick={() => emblaApi?.scrollTo(idx)}
-                            className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all ${
+                            className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-colors ${
                               idx === selectedIndex
                                 ? 'bg-blue-600 w-6 sm:w-8'
                                 : 'bg-gray-300 dark:bg-gray-600'

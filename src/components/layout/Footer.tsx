@@ -1,46 +1,37 @@
-import { motion } from 'framer-motion';
-import { Star, Heart } from 'lucide-react';
-import { translations } from '../../data/constants';
+import { contactInfo, translations } from '../../data/constants';
 
 interface FooterProps {
   language: string;
 }
 
-export const Footer = ({ language: _language }: FooterProps) => {
-  void _language;
+const builtWith = {
+  es: 'Construido con React, TypeScript y Tailwind CSS.',
+  en: 'Built with React, TypeScript and Tailwind CSS.',
+  pt: 'Desenvolvido com React, TypeScript e Tailwind CSS.',
+  it: 'Sviluppato con React, TypeScript e Tailwind CSS.',
+} as const;
+
+export const Footer = ({ language }: FooterProps) => {
   const t = translations;
   const year = new Date().getFullYear();
+  const current = (['en', 'pt', 'it'].includes(language) ? language : 'es') as keyof typeof builtWith;
 
   return (
-    <footer className="bg-gradient-to-r from-gray-50 via-blue-50 to-purple-50 dark:from-deep-ocean dark:via-blue-900/20 dark:to-purple-900/20 border-t-2 border-blue-200 dark:border-blue-800 py-12">
-      <div className="container mx-auto px-4 text-center space-y-6">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-lg text-gray-700 dark:text-gray-300 font-medium"
-        >
-          {t.footer.copyright.replace('{year}', year.toString())}
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100 dark:from-blue-900/40 dark:via-purple-900/40 dark:to-pink-900/40 rounded-2xl border-2 border-blue-400 dark:border-blue-500 shadow-lg hover:shadow-xl transition-shadow"
-        >
-          <Star className="w-6 h-6 text-yellow-500" />
-          <span className="text-base font-bold text-blue-900 dark:text-blue-100">
-            {t.footer.inclusion}
-          </span>
-        </motion.div>
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-sm text-gray-500 dark:text-gray-400 flex items-center justify-center gap-2"
-        >
-          Hecho con <Heart className="w-4 h-4 text-pink-500" size={16} /> usando React + TypeScript + Tailwind CSS
-        </motion.p>
+    <footer className="border-t border-stone-200 bg-[var(--color-paper)] py-10 text-stone-900 dark:border-slate-800 dark:text-slate-100">
+      <div className="mx-auto grid max-w-7xl gap-7 px-5 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-end lg:px-10">
+        <div>
+          <p className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Sebastian Vargas Bermejo</p>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-stone-600 dark:text-slate-400">{t.footer.inclusion}</p>
+        </div>
+        <div className="flex flex-col gap-2 text-sm text-stone-600 dark:text-slate-400 lg:items-end">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <a className="whitespace-nowrap text-sky-800 underline-offset-4 hover:underline dark:text-sky-300" href={`mailto:${contactInfo.email}`}>Email</a>
+            <a className="whitespace-nowrap text-sky-800 underline-offset-4 hover:underline dark:text-sky-300" href="https://github.com/Dratenkko" target="_blank" rel="noreferrer">GitHub</a>
+            <a className="whitespace-nowrap text-sky-800 underline-offset-4 hover:underline dark:text-sky-300" href={contactInfo.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+          <p>{builtWith[current]}</p>
+          <p>{t.footer.copyright.replace('{year}', year.toString())}</p>
+        </div>
       </div>
     </footer>
   );

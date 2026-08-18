@@ -1,14 +1,16 @@
+@import '../tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* =============================================================================
    TIPOGRAFIA CONSISTENTE
-   Headers: Poppins (600, 700, 800)
-   Body: Inter (400, 500, 600, 700)
+   Display: Instrument Serif
+   Body: IBM Plex Sans
    ============================================================================= */
 :root {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.6;
   font-weight: 400;
   color-scheme: light dark;
@@ -18,9 +20,9 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Headers usan Poppins */
+/* Headings use the body family by default; editorial display moments opt in. */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.2;
   font-weight: 700;
 }
@@ -81,11 +83,13 @@ small, .text-small {
 html {
   scroll-behavior: smooth;
   touch-action: manipulation;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 
 a {

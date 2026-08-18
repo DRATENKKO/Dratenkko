@@ -1,0 +1,27 @@
+{
+  "date": "2026-08-18",
+  "framework": "React 18 + Vite 7 + Tailwind CSS 3",
+  "font_stack": "Poppins display + Inter body via Google Fonts",
+  "palette": "Warm paper and slate surfaces with sky, emerald and purple accents",
+  "motion": "framer-motion installed and used",
+  "spacing": "Tailwind default spacing scale",
+  "preserved": [
+    "editorial split hero",
+    "warm paper and dark-mode surfaces",
+    "portfolio section order",
+    "project imagery and content"
+  ],
+  "introduced": [
+    "Instrument Serif + IBM Plex Sans",
+    "semantic OKLCH tokens",
+    "single sky accent",
+    "restrained interaction states",
+    "Hallmark slop-test and responsive gates"
+  ],
+  "sources": [
+    "package.json",
+    "index.html",
+    "src/index.css",
+    "src/pro.css"
+  ]
+}
