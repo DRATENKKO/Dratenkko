@@ -1,0 +1,30 @@
+{
+  "scanned_at": "2026-08-17",
+  "scope": "single-page portfolio redesign",
+  "signals": {
+    "design_system": "none",
+    "font_stack": "Avenir Next / Segoe UI / system sans, single-family",
+    "palette": "hex custom properties in src/pro.css",
+    "motion": "framer-motion 12 installed and used",
+    "spacing": "ad hoc values, no named scale",
+    "framework": "React 18 with Vite 7 and Tailwind 3"
+  },
+  "preserve": [
+    "React and Vite application structure",
+    "project, experience, skills, and credential data",
+    "project modal behavior",
+    "Spanish and English modes",
+    "light and dark appearance"
+  ],
+  "introduce": [
+    "Portfolio Grid macrostructure",
+    "portable OKLCH design tokens",
+    "two-family typography",
+    "restrained microinteraction system",
+    "Hallmark slop-test gates"
+  ],
+  "source_mtimes": {
+    "package.json": "2026-08-17",
+    "tailwind.config.js": "2026-08-17"
+  }
+}

@@ -233,7 +233,7 @@ export const projects: Project[] = [
   },
   {
     id: 'sparedrive',
-    title: 'Sparedrive - Tienda de Repuestos de Autos',
+    title: 'Sparedrive - Gestion de inventario automotriz',
     shortDescription: {
       es: 'Plataforma e-commerce para venta de repuestos automotrices',
       en: 'E-commerce platform for auto parts sales',
@@ -246,7 +246,7 @@ export const projects: Project[] = [
       pt: 'Plataforma web completa para venda de peças de automóveis com sistema de controle de usuários, carrinho de compras, geração de recibos eletrônicos e gestão de serviços. Desenvolvido com Django como backend, Python para lógica de negócios e JavaScript vanilla com CSS customizado para frontend. Inclui painel administrativo, inventário em tempo real e integração de gateway de pagamento.',
       it: 'Piattaforma web completa per la vendita di ricambi automobilistici con sistema di controllo utenti, carrello della spesa, generazione di ricevute elettroniche e gestione dei servizi. Sviluppato con Django come backend, Python per la logica di business e JavaScript vanilla con CSS personalizzato per il frontend. Include pannello di amministrazione, inventario in tempo reale e integrazione gateway di pagamento.'
     },
-    type: 'E-Commerce',
+    type: 'Inventory system',
     thumbnail: 'spare.png',
     technologies: ['Django', 'Python', 'JavaScript', 'CSS', 'SQLite', 'Bootstrap'],
     company: 'Sparedrive',
@@ -261,7 +261,7 @@ export const projects: Project[] = [
     videoUrl: 'Sparedrive.mp4',
     images: [
       { url: 'spare1.png', caption: { es: 'Catálogo de Productos', en: 'Product Catalog', pt: 'Catálogo de Produtos', it: 'Catalogo Prodotti' } },
-      { url: 'spare2.png', caption: { es: 'Carrito de Compras', en: 'Shopping Cart', pt: 'Carrinho de Compras', it: 'Carrello della Spesa' } },
+      { url: 'spare2.png', caption: { es: 'Flujo de consulta', en: 'Catalog flow', pt: 'Fluxo de catalogo', it: 'Flusso catalogo' } },
       { url: 'spare3.png', caption: { es: 'Panel de Administración', en: 'Admin Panel', pt: 'Painel Administrativo', it: 'Pannello Admin' } },
       { url: 'spare4.png', caption: { es: 'Gestión de Boletas', en: 'Receipt Management', pt: 'Gestão de Recibos', it: 'Gestione Ricevute' } },
     ]
